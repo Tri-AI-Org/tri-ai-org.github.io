@@ -67,6 +67,7 @@ Open to TRI AI cohort graduates, partner institution students, and invited membe
  <b>Date:</b> Saturday, 28 November 2026<br><br>
       <b>Time:</b> 11:00 AM – 1:00 PM WAT
     
+<hr style="width: 35%; margin: 15px 0; border: 0; border-top: 1px solid #ddd;">
 
 <b> Second Speaker - Abstract:</b> More and more, when I ask someone to sketch their thinking on paper first, what comes back is a polished slide made with AI. It points to a growing problem: many people now take a brief straight to AI and skip the step where understanding is actually built. Shallow drafts aren't new, but the research and writing that used to sit between the ask and the answer are disappearing. In this talk I argue that the problem isn't AI itself. It's the order we use it in and the attention we give its output. Drawing on learning science and my own experience managing teams, I'll share a practical playbook for learners and managers, along with an uncomfortable twist: experienced professionals are falling into the same trap. The answer for both is the same: think first, then prompt.<br><br>
        <b>Date:</b> Saturday, 29 December 2026<br><br>
