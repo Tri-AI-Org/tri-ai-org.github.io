@@ -38,6 +38,7 @@ State-of-the-art ML and AI research: large language models, diffusion models, RL
 <b>Date:</b> Saturday, 24 October 2026<br><br>
 <b>Time:</b> 10:00 AM – 12:00 PM WAT<b>
 
+
 Watch Session:</b> <a href=" https://www.youtube.com/live/ZfibYjv7a1w?si=-ezLmA1ZXWvTk0bh" target="_blank">Watch on YouTube</a>
 </td>
 </tr>
@@ -53,6 +54,7 @@ African NLP, speech and accent technology, African image datasets, AI for health
 <b>Abstract:</b> <i>Coming soon.</i><br><br>
 <b>Date:</b> To be announced<br><br>
 <b>Time:</b> To be announced
+
 
 <b>Watch Session:</b> <i>Coming soon.</i><br><br>
 </td>
@@ -95,6 +97,7 @@ Bias and fairness, AI policy in Africa, data sovereignty, algorithmic accountabi
 <b>Date:</b> To be announced<br><br>
 <b>Time:</b> To be announced
 
+
 <b>Watch Session:</b> <i>Coming soon.</i><br><br>
 </td>
 </tr>
@@ -110,6 +113,7 @@ Career journeys, community building, research culture, mentorship, and the exper
 <b>Abstract:</b> <i>Coming soon.</i><br><br>
 <b>Date:</b> To be announced<br><br>
 <b>Time:</b> To be announced
+
 
 <b>Watch Session:</b> <i>Coming soon.</i><br><br>
 </tr>
