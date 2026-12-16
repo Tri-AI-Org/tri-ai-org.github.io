@@ -26,9 +26,7 @@ Open to TRI AI cohort graduates, partner institution students, and invited membe
 
 ## Upcoming Themes
 <table width="100%" cellpadding="16" cellspacing="0">
-<tr>
-<td width="160" valign="top" align="center">
-<img src="https://dev-tri-ai.netlify.app/uploads/theme-a.jpg" alt="Research frontiers" width="120">
+
 </td>
 <td valign="top">
 
