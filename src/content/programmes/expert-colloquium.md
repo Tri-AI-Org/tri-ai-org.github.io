@@ -35,12 +35,18 @@ Open to TRI AI cohort graduates, partner institution students, and invited membe
 <h3>Theme A: Research frontiers</h3>
 State-of-the-art ML and AI research: large language models, diffusion models, RLHF, multi-modal AI, graph neural networks, and in-context learning. Straight from research labs and academia.<br><br>
 <b>Abstract:</b> Evaluation has gone from scoring labels on fixed test sets, to probing knowledge and in-context learning in early GPT models, to tool use with React, to agents acting in live environments. The models changed; our evaluation habits mostly didn't. We still report one number for what is really a stochastic policy, shaped by sampling, tools, infrastructure and judges. This talk follows that history to show where inherited assumptions fail for agents, and offers practical fixes for evaluations you can trust.<br><br>
-<b>Date:</b> Saturday, 24 October 2026<br><br>
-<b>Time:</b> 10:00 AM – 12:00 PM WAT<b>
+<p style="margin: 16px 0 8px; line-height: 1.5;">
+  <b>Date:</b> Saturday, 24 October 2026
+</p>
 
+<p style="margin: 0 0 8px; line-height: 1.5;">
+  <b>Time:</b> 10:00 AM – 12:00 PM WAT
+</p>
 
-Watch Session:</b> <a href=" https://www.youtube.com/live/ZfibYjv7a1w?si=-ezLmA1ZXWvTk0bh" target="_blank">Watch on YouTube</a>
-</td>
+<p style="margin: 0; line-height: 1.5;">
+  <b>Watch Session:</b>
+  <a href=" https://www.youtube.com/live/ZfibYjv7a1w?si=-ezLmA1ZXWvTk0bh" rel="noopener noreferrer">Watch on YouTube</a>
+</p>
 </tr>
 <tr><td colspan="2"><br><hr><br></td></tr>
 <tr>
