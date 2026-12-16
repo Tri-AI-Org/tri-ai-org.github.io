@@ -51,13 +51,21 @@ Watch Session:</b> <a href=" https://www.youtube.com/live/ZfibYjv7a1w?si=-ezLmA1
 
 <h3>Theme B: AI for Africa</h3>
 African NLP, speech and accent technology, African image datasets, AI for healthcare and agriculture, climate AI, local language models, and building datasets for underrepresented languages. The most distinctive theme in the series.<br><br>
-<b>Abstract:</b> <i>Coming soon.</i><br><br>
-<b>Date:</b> To be announced<br><br>
-<b>Time:</b> To be announced
+<div style="margin-top: 16px; line-height: 1.6;">
 
+  <p style="margin: 0 0 8px;">
+    <b>Date:</b> To be announced
+  </p>
 
-<b>Watch Session:</b> <i>Coming soon.</i><br><br>
-</td>
+  <p style="margin: 0 0 8px;">
+    <b>Time:</b> To be announced
+  </p>
+
+  <p style="margin: 0;">
+    <b>Watch Session:</b> <i>Coming soon.</i>
+  </p>
+
+</div>
 </tr>
 <tr><td colspan="2"><br><hr><br></td></tr>
 <tr>
@@ -93,13 +101,21 @@ Building and deploying AI products: MLOps, model evaluation, responsible AI in p
 
 <h3>Theme D: Ethics, policy, and governance</h3>
 Bias and fairness, AI policy in Africa, data sovereignty, algorithmic accountability, AI safety, and privacy. Not optional, rather, essential to building AI that actually serves communities.<br><br>
-<b>Abstract:</b> <i>Coming soon.</i><br><br>
-<b>Date:</b> To be announced<br><br>
-<b>Time:</b> To be announced
+<div style="margin-top: 16px; line-height: 1.6;">
 
+  <p style="margin: 0 0 8px;">
+    <b>Date:</b> To be announced
+  </p>
 
-<b>Watch Session:</b> <i>Coming soon.</i><br><br>
-</td>
+  <p style="margin: 0 0 8px;">
+    <b>Time:</b> To be announced
+  </p>
+
+  <p style="margin: 0;">
+    <b>Watch Session:</b> <i>Coming soon.</i>
+  </p>
+
+</div>
 </tr>
 <tr><td colspan="2"><br><hr><br></td></tr>
 <tr>
@@ -110,12 +126,21 @@ Bias and fairness, AI policy in Africa, data sovereignty, algorithmic accountabi
 
 <h3>Theme E: Inspiration and pathways</h3>
 Career journeys, community building, research culture, mentorship, and the experience of navigating the AI field as an African professional. Deliberately personal.<br><br>
-<b>Abstract:</b> <i>Coming soon.</i><br><br>
-<b>Date:</b> To be announced<br><br>
-<b>Time:</b> To be announced
+<div style="margin-top: 16px; line-height: 1.6;">
 
+  <p style="margin: 0 0 8px;">
+    <b>Date:</b> To be announced
+  </p>
 
-<b>Watch Session:</b> <i>Coming soon.</i><br><br>
+  <p style="margin: 0 0 8px;">
+    <b>Time:</b> To be announced
+  </p>
+
+  <p style="margin: 0;">
+    <b>Watch Session:</b> <i>Coming soon.</i>
+  </p>
+
+</div>
 </tr>
 </table>
 <tr><td colspan="2"><br><hr><br></td></tr>
