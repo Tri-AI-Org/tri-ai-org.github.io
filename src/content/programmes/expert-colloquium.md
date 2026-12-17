@@ -108,7 +108,7 @@ Building and deploying AI products: MLOps, model evaluation, responsible AI in p
 <div style="line-height: 1.6;">
 
 <p style="margin: 0 0 20px;">
-<b>First Speaker – Abstract:</b> AI systems need context to make sense of the information they encounter, and memory is only useful when what is remembered is accurate, organised, and retrievable. Drawing on Archivi.ng’s work preserving and making Nigerian newspaper history accessible, Fu’ad Lawal explores what archiving can teach us about context and memory in AI. The talk looks at choices archives must make—what to preserve, how to describe it, and how people find and interpret it—and connects those choices to the challenge of giving AI systems reliable context over time. It asks how historical records can help both people and AI make more grounded sense of the present.
+<b>Speaker 1 – Abstract:</b> AI systems need context to make sense of the information they encounter, and memory is only useful when what is remembered is accurate, organised, and retrievable. Drawing on Archivi.ng’s work preserving and making Nigerian newspaper history accessible, Fu’ad Lawal explores what archiving can teach us about context and memory in AI. The talk looks at choices archives must make—what to preserve, how to describe it, and how people find and interpret it—and connects those choices to the challenge of giving AI systems reliable context over time. It asks how historical records can help both people and AI make more grounded sense of the present.
 </p>
 
 <p style="margin: 0 0 10px;">
@@ -127,7 +127,7 @@ Building and deploying AI products: MLOps, model evaluation, responsible AI in p
 <hr style="width: 100%; margin: 15px 0; border: 0; border-top: 1px solid #ddd;">
 
 <p style="margin: 20px 0 20px;">
-<b>Second Speaker – Abstract:</b> More and more, when I ask someone to sketch their thinking on paper first, what comes back is a polished slide made with AI. It points to a growing problem: many people now take a brief straight to AI and skip the step where understanding is actually built. Shallow drafts aren't new, but the research and writing that used to sit between the ask and the answer are disappearing. In this talk I argue that the problem isn't AI itself. It's the order we use it in and the attention we give its output. Drawing on learning science and my own experience managing teams, I'll share a practical playbook for learners and managers, along with an uncomfortable twist: experienced professionals are falling into the same trap. The answer for both is the same: think first, then prompt.
+<b>Speaker 2 – Abstract:</b> More and more, when I ask someone to sketch their thinking on paper first, what comes back is a polished slide made with AI. It points to a growing problem: many people now take a brief straight to AI and skip the step where understanding is actually built. Shallow drafts aren't new, but the research and writing that used to sit between the ask and the answer are disappearing. In this talk I argue that the problem isn't AI itself. It's the order we use it in and the attention we give its output. Drawing on learning science and my own experience managing teams, I'll share a practical playbook for learners and managers, along with an uncomfortable twist: experienced professionals are falling into the same trap. The answer for both is the same: think first, then prompt.
 </p>
 
 <p style="margin: 0 0 10px;">
