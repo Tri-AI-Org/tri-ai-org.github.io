@@ -25,12 +25,10 @@ Colloquia close the loop between TRI AI's learners and the people producing the 
 Open to TRI AI cohort graduates, partner institution students, and invited members of the wider community. Capacity is limited at in-person events. The livestream is unrestricted.
 
 ## Upcoming Themes
-<table width="100%" cellpadding="16" cellspacing="0">
-
-</td>
-<td valign="top">
 
 
+
+<table>
 <tr>
 <td width="160" valign="top" align="center">
 <img src="https://dev-tri-ai.netlify.app/uploads/theme-a.jpg" alt="Research frontiers" width="120">
@@ -38,10 +36,7 @@ Open to TRI AI cohort graduates, partner institution students, and invited membe
 <td valign="top">
 
 <h3>Theme A: Research frontiers</h3>
-
-<p style="margin: 0 0 20px; line-height: 1.6;">
-State-of-the-art ML and AI research: large language models, diffusion models, RLHF, multi-modal AI, graph neural networks, and in-context learning. Straight from research labs and academia.
-</p>
+State-of-the-art ML and AI research: large language models, diffusion models, RLHF, multi-modal AI, graph neural networks, and in-context learning. Straight from research labs and academia.<br><br>
 
 <div style="line-height: 1.6;">
 
@@ -75,10 +70,7 @@ State-of-the-art ML and AI research: large language models, diffusion models, RL
 <td valign="top">
 
 <h3>Theme B: AI for Africa</h3>
-
-<p style="margin: 0 0 20px; line-height: 1.6;">
-African NLP, speech and accent technology, African image datasets, AI for healthcare and agriculture, climate AI, local language models, and building datasets for underrepresented languages. The most distinctive theme in the series.
-</p>
+African NLP, speech and accent technology, African image datasets, AI for healthcare and agriculture, climate AI, local language models, and building datasets for underrepresented languages. The most distinctive theme in the series.<br><br>
 
 <div style="line-height: 1.6;">
 
@@ -111,15 +103,12 @@ African NLP, speech and accent technology, African image datasets, AI for health
 <td valign="top">
 
 <h3>Theme C: AI in industry and product</h3>
-
-<p style="margin: 0 0 20px; line-height: 1.6;">
-Building and deploying AI products: MLOps, model evaluation, responsible AI in production, AI startup journeys, and career paths in AI engineering. Grounded in practice.
-</p>
+Building and deploying AI products: MLOps, model evaluation, responsible AI in production, AI startup journeys, and career paths in AI engineering. Grounded in practice.<br><br>
 
 <div style="line-height: 1.6;">
 
 <p style="margin: 0 0 20px;">
-<b>First Speaker - Abstract:</b> AI systems need context to make sense of the information they encounter, and memory is only useful when what is remembered is accurate, organised, and retrievable. Drawing on Archivi.ng’s work preserving and making Nigerian newspaper history accessible, Fu’ad Lawal explores what archiving can teach us about context and memory in AI. The talk looks at choices archives must make—what to preserve, how to describe it, and how people find and interpret it—and connects those choices to the challenge of giving AI systems reliable context over time. It asks how historical records can help both people and AI make more grounded sense of the present.
+<b>First Speaker – Abstract:</b> AI systems need context to make sense of the information they encounter, and memory is only useful when what is remembered is accurate, organised, and retrievable. Drawing on Archivi.ng’s work preserving and making Nigerian newspaper history accessible, Fu’ad Lawal explores what archiving can teach us about context and memory in AI. The talk looks at choices archives must make—what to preserve, how to describe it, and how people find and interpret it—and connects those choices to the challenge of giving AI systems reliable context over time. It asks how historical records can help both people and AI make more grounded sense of the present.
 </p>
 
 <p style="margin: 0 0 10px;">
@@ -130,15 +119,15 @@ Building and deploying AI products: MLOps, model evaluation, responsible AI in p
 <b>Time:</b> 11:00 AM – 1:00 PM WAT
 </p>
 
-<p style="margin: 0;">
+<p style="margin: 0 0 20px;">
 <b>Watch Session:</b>
 <a href="https://www.youtube.com/live/geQTYwglYr4?si=Uzlm6tZEIyTsylZx" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
 </p>
 
-<hr style="width: 35%; margin: 20px 0; border: 0; border-top: 1px solid #ddd;">
+<hr style="width: 100%; margin: 15px 0; border: 0; border-top: 1px solid #ddd;">
 
-<p style="margin: 0 0 20px;">
-<b>Second Speaker - Abstract:</b> More and more, when I ask someone to sketch their thinking on paper first, what comes back is a polished slide made with AI. It points to a growing problem: many people now take a brief straight to AI and skip the step where understanding is actually built. Shallow drafts aren't new, but the research and writing that used to sit between the ask and the answer are disappearing. In this talk I argue that the problem isn't AI itself. It's the order we use it in and the attention we give its output. Drawing on learning science and my own experience managing teams, I'll share a practical playbook for learners and managers, along with an uncomfortable twist: experienced professionals are falling into the same trap. The answer for both is the same: think first, then prompt.
+<p style="margin: 20px 0 20px;">
+<b>Second Speaker – Abstract:</b> More and more, when I ask someone to sketch their thinking on paper first, what comes back is a polished slide made with AI. It points to a growing problem: many people now take a brief straight to AI and skip the step where understanding is actually built. Shallow drafts aren't new, but the research and writing that used to sit between the ask and the answer are disappearing. In this talk I argue that the problem isn't AI itself. It's the order we use it in and the attention we give its output. Drawing on learning science and my own experience managing teams, I'll share a practical playbook for learners and managers, along with an uncomfortable twist: experienced professionals are falling into the same trap. The answer for both is the same: think first, then prompt.
 </p>
 
 <p style="margin: 0 0 10px;">
@@ -161,15 +150,12 @@ Building and deploying AI products: MLOps, model evaluation, responsible AI in p
 
 <tr>
 <td width="160" valign="top" align="center">
-<img src="https://dev-tri-ai.netlify.app/uploads/theme-d.jpg" alt="Ethics, policy, and governance" width="120">
+<img src="https://dev-tri-ai.netlify.app/uploads/theme-d.jpg" alt="Ethics, policy and governance" width="120">
 </td>
 <td valign="top">
 
 <h3>Theme D: Ethics, policy, and governance</h3>
-
-<p style="margin: 0 0 20px; line-height: 1.6;">
-Bias and fairness, AI policy in Africa, data sovereignty, algorithmic accountability, AI safety, and privacy. Not optional, rather, essential to building AI that actually serves communities.
-</p>
+Bias and fairness, AI policy in Africa, data sovereignty, algorithmic accountability, AI safety, and privacy. Not optional, rather, essential to building AI that actually serves communities.<br><br>
 
 <div style="line-height: 1.6;">
 
@@ -202,10 +188,7 @@ Bias and fairness, AI policy in Africa, data sovereignty, algorithmic accountabi
 <td valign="top">
 
 <h3>Theme E: Inspiration and pathways</h3>
-
-<p style="margin: 0 0 20px; line-height: 1.6;">
-Career journeys, community building, research culture, mentorship, and the experience of navigating the AI field as an African professional. Deliberately personal.
-</p>
+Career journeys, community building, research culture, mentorship, and the experience of navigating the AI field as an African professional. Deliberately personal.<br><br>
 
 <div style="line-height: 1.6;">
 
@@ -229,8 +212,10 @@ Career journeys, community building, research culture, mentorship, and the exper
 </td>
 </tr>
 
-<tr><td colspan="2"><br><hr><br></td></tr>
 </table>
+
+<tr><td colspan="2"><br><hr><br></td></tr>
+
 
 ### **Catch up on previous sessions <i>[Watch on YouTube]( https://youtube.com/playlist?list=PLD0HH4Qq3rcenFbTYET7gPjkiVaSPyBry&si=osNbmL7vtNKZ4y0K)**</i>
 
