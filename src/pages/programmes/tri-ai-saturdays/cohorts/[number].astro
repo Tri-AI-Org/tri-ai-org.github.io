@@ -37,7 +37,7 @@ const statusLabels: Record<string, string> = {
 
 // Credits become a People section (with Team photos) unless the team
 // built their own People section in the CMS.
-const credits: { name: string; role: string }[] = [
+const rawCredits: { name: string; role: string }[] = [
   ...(d.instructors ?? []).map(name => ({ name, role: 'Instructor' })),
   ...(d.practicalInstructors ?? []).map(name => ({ name, role: 'Practical sessions' })),
   ...(d.mentors ?? []).map(name => ({ name, role: 'Mentor' })),
@@ -45,6 +45,19 @@ const credits: { name: string; role: string }[] = [
   ...(d.organizingCoLead ? [{ name: d.organizingCoLead, role: 'Organising co-lead' }] : []),
   ...(d.organizingSupports ?? []).map(name => ({ name, role: 'Organising team' })),
 ];
+// One card per person: someone who taught and mentored shows once, with
+// both roles.
+const byName = new Map<string, string[]>();
+for (const c of rawCredits) {
+  const key = c.name.trim();
+  const roles = byName.get(key) ?? [];
+  if (!roles.includes(c.role)) roles.push(c.role);
+  byName.set(key, roles);
+}
+const credits = [...byName].map(([name, roles]) => ({
+  name,
+  role: roles.map((r, i) => (i ? r.charAt(0).toLowerCase() + r.slice(1) : r)).join(', '),
+}));
 const sections: Section[] = [...(d.sections ?? [])];
 if (credits.length && !sections.some(s => s.type === 'people')) {
   sections.push({ type: 'people', heading: 'The people behind it', items: credits });
@@ -165,6 +178,7 @@ const links = [
   .ch-fact dd { margin: 2px 0 0; font-size: 20px; font-weight: 700; }
   .ch-links { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 0; }
 
+  .ch-about { padding-bottom: 0; }
   .ch-about-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; }
   .ch-about-h { font-size: var(--t-display-m); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; }
   @media (max-width: 860px) { .ch-about-in { grid-template-columns: 1fr; gap: 16px; } }
