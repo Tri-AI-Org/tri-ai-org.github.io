@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { sectionsSchema } from './content/sections';
 
 const publications = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/publications' }),
@@ -62,6 +63,7 @@ const programmes = defineCollection({
     // embeds the calendar's upcoming sessions and links to it for registration.
     lumaCalendar: z.string().regex(/^cal-[A-Za-z0-9]+$/).optional(),
     order: z.number().default(0),
+    sections: sectionsSchema,
   }),
 });
 
@@ -97,6 +99,7 @@ const cohorts = defineCollection({
     organizingSupports: z.array(z.string()).optional(),
     summary: z.string(),
     status: z.enum(['completed', 'running', 'upcoming']).default('completed'),
+    sections: sectionsSchema,
   }),
 });
 
@@ -207,6 +210,7 @@ const events = defineCollection({
     externalUrl: z.string().url().optional(),// event page, recording, etc.
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
+    sections: sectionsSchema,
   }),
 });
 

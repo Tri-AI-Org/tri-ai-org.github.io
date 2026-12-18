@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Newsletter from '../../components/Newsletter.astro';
+import Sections from '../../components/Sections.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -84,6 +85,8 @@ const kindLabel: Record<string, string> = {
         <Content />
       </div>
     </section>
+
+    {d.sections.length > 0 && <Sections sections={d.sections} division={d.division} />}
 
     <!-- Gallery -->
     {d.gallery.length > 0 && (

@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Newsletter from '../../components/Newsletter.astro';
+import Sections from '../../components/Sections.astro';
+import { splitSessions } from '../../content/sections';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -35,6 +37,20 @@ const allCohorts = d.kind === 'cohort'
 const currentCohort = allCohorts[0];
 const cNum = (n: number) => 'C' + String(n).padStart(2, '0');
 
+// Page sections built in the CMS. When a programme has them it gets the
+// feature hero (with the next session, if there is one) and the section
+// stack instead of the long markdown page.
+const sections = d.sections ?? [];
+const hasSections = sections.length > 0;
+const sessionsSec = sections.find(s => s.type === 'sessions');
+const nextSession = sessionsSec && sessionsSec.type === 'sessions' && sessionsSec.featureNext
+  ? splitSessions(sessionsSec).upcoming[0]
+  : undefined;
+const hasUpcoming = !!nextSession;
+const heroChips = [d.cadence, d.location, d.partner && `With ${d.partner}`].filter(Boolean) as string[];
+const fmtLong = (x: Date) => x.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const hasBody = !!programme.body && programme.body.trim().length > 0;
+
 // Build the fact strip — only include facts that exist
 const facts = [];
 if (d.cohortInfo) facts.push({ label: 'Cohort', value: d.cohortInfo });
@@ -46,7 +62,51 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
 
 <Base title={`${d.title} - TRI AI`} description={d.tagline}>
   <article class="prog-detail">
-    <!-- Slim hero: breadcrumb, title, tagline, actions only -->
+    {hasSections && (
+      <header class={`pf-hero pf-hero-${d.kind === 'colloquium' ? 'navy' : 'ink'}`}>
+        <div class="container pf-hero-in">
+          <div class="pf-hero-text">
+            <p class="pf-bread"><a href="/programmes">Programmes</a> <span aria-hidden="true">/</span> <span class="pf-cap">{d.division}</span></p>
+            <h1 class="pf-title">{d.title}</h1>
+            <p class="pf-tag">{d.tagline}</p>
+            {heroChips.length > 0 && (
+              <ul class="pf-chips">{heroChips.map(c => <li>{c}</li>)}</ul>
+            )}
+            {!nextSession && (d.applyUrl || lumaUrl) && (
+              <div class="pf-actions">
+                {d.applyUrl && <a href={d.applyUrl} class="btn btn-primary btn-arrow">Apply</a>}
+                {lumaUrl && <a href={lumaUrl} target="_blank" rel="noopener" class="btn btn-primary btn-arrow">Register on Luma</a>}
+              </div>
+            )}
+          </div>
+          {(nextSession || d.cover) && (
+            <article class="pf-card">
+              {(nextSession?.photo || d.cover) && (
+                <img src={nextSession?.photo || d.cover} alt="" class="pf-card-img" />
+              )}
+              {nextSession ? (
+                <div class="pf-card-body">
+                  <p class="pf-card-eyebrow">Next session</p>
+                  <h2 class="pf-card-title">{nextSession.title}</h2>
+                  {(nextSession.speaker || nextSession.affiliation) && (
+                    <p class="pf-card-who">{[nextSession.speaker, nextSession.affiliation].filter(Boolean).join(', ')}</p>
+                  )}
+                  <div class="pf-card-foot">
+                    <p><strong>{fmtLong(nextSession.date)}</strong>{nextSession.time && <><br /><span>{nextSession.time}</span></>}</p>
+                    {(nextSession.registerUrl || lumaUrl) && (
+                      <a href={nextSession.registerUrl || lumaUrl} target="_blank" rel="noopener" class="btn btn-primary btn-arrow">Register</a>
+                    )}
+                  </div>
+                </div>
+              ) : null}
+            </article>
+          )}
+        </div>
+      </header>
+    )}
+
+    {!hasSections && (<>
+
     <header class={`prog-hd prog-hd-${d.division}`}>
       <div class="container">
         <p class="prog-hd-bread">
@@ -102,6 +162,9 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
       </div>
     </div>
 
+    </>)}
+
+
     {/* Cohort record — collection-driven, only for cohort-kind programmes.
         The current cohort gets a spotlight; the rest render as a compact
         timeline. Adding cohort-11.md via the CMS updates this, the archive,
@@ -147,7 +210,7 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
 
     {/* Luma calendar: upcoming sessions are managed on Luma, so the page
         embeds the calendar instead of hand-maintaining dates in markdown. */}
-    {lumaEmbed && (
+    {lumaEmbed && !nextSession && (
       <section class="section luma-sec" aria-labelledby="luma-h">
         <div class="container">
           <div class="luma-head">
@@ -168,7 +231,19 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
       </section>
     )}
 
-    <!-- Body content with sticky TOC sidebar -->
+    {hasSections && <Sections sections={sections} division={d.division} />}
+
+    {hasSections && hasBody && (
+      <section class="section pf-about">
+        <div class="container pf-about-in">
+          <h2 class="pf-about-h">About the {d.kind === 'colloquium' ? 'series' : 'programme'}</h2>
+          <div class="prog-prose"><Content /></div>
+        </div>
+      </section>
+    )}
+
+    {!hasSections && (
+
     <section class="section prog-body-sec">
       <div class="container prog-body-grid">
         <aside class="prog-side">
@@ -197,12 +272,39 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
         </div>
       </div>
     </section>
+    )}
   </article>
 
   <Newsletter />
 </Base>
 
 <style is:global>
+  /* Feature hero, used when a programme is built from CMS sections */
+  .pf-hero { color: #FAFAFA; padding: 64px 0 72px; }
+  .pf-hero-navy { background: var(--research); }
+  .pf-hero-ink { background: #141414; }
+  .pf-hero-in { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .pf-hero-text { flex: 1 1 460px; min-width: 0; }
+  .pf-bread { font-size: 15px; color: #C9D6EE; }
+  .pf-bread a { color: #C9D6EE; }
+  .pf-cap { text-transform: capitalize; }
+  .pf-title { color: #FAFAFA; margin-top: 14px; font-size: clamp(40px, 6vw, 68px); line-height: 1.02; font-weight: 700; letter-spacing: -0.02em; }
+  .pf-tag { margin-top: 18px; font-size: 20px; line-height: 1.5; color: #E3E9F4; max-width: 560px; }
+  .pf-chips { list-style: none; padding: 0; margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pf-chips li { font-size: 15px; padding: 5px 14px; border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; }
+  .pf-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .pf-card { flex: 1 1 400px; min-width: 0; max-width: 520px; background: var(--bg-elev); color: var(--ink); border-radius: 16px; overflow: hidden; }
+  .pf-card-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .pf-card-body { padding: 24px 28px 28px; }
+  .pf-card-eyebrow { font-weight: 600; color: var(--research-text); }
+  .pf-card-title { margin-top: 6px; font-size: 26px; line-height: 1.25; font-weight: 700; }
+  .pf-card-who { margin-top: 6px; color: var(--ink-mid); }
+  .pf-card-foot { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .pf-card-foot span { color: var(--ink-mid); }
+  .pf-about-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; }
+  .pf-about-h { font-size: var(--t-display-m); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; }
+  @media (max-width: 860px) { .pf-about-in { grid-template-columns: 1fr; gap: 16px; } }
+
   /* Luma calendar embed */
   .luma-sec { padding-bottom: 0; }
   .luma-head {
