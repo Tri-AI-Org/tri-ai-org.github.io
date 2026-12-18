@@ -14,9 +14,9 @@ const VERIFY_API = 'https://script.google.com/macros/s/AKfycbxtIbw40PfP3O6V2Mtie
   <article class="vf">
     <nav class="vf-bread container" aria-label="Breadcrumb">
       <a href="/programmes">Teaching</a>
-      <span aria-hidden="true">·</span>
+      <span aria-hidden="true">/</span>
       <a href="/programmes/tri-ai-saturdays">TRI AI Saturdays</a>
-      <span aria-hidden="true">·</span>
+      <span aria-hidden="true">/</span>
       <span class="tag tag-teaching">Verify</span>
     </nav>
 
@@ -116,7 +116,7 @@ const VERIFY_API = 'https://script.google.com/macros/s/AKfycbxtIbw40PfP3O6V2Mtie
     display: flex; align-items: center; gap: 12px;
     padding-top: 32px; padding-bottom: 8px;
     font-family: var(--font-mono); font-size: var(--t-mono);
-    letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-faint);
+    letter-spacing: 0; color: var(--ink-faint);
     flex-wrap: wrap;
   }
   .vf-bread a { color: var(--ink-mid); text-decoration: none; }
@@ -136,11 +136,11 @@ const VERIFY_API = 'https://script.google.com/macros/s/AKfycbxtIbw40PfP3O6V2Mtie
   }
 
   .vf-form { padding-top: 24px; border-top: 1px solid var(--line); }
-  .vf-label { display: block; font-size: var(--t-mono-sm); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-faint) !important; margin-bottom: 10px !important; }
+  .vf-label { display: block; font-size: var(--t-mono-sm); letter-spacing: 0; color: var(--ink-faint) !important; margin-bottom: 10px !important; }
   .vf-row { display: flex; gap: 10px; flex-wrap: wrap; }
   .vf-row input {
     flex: 1 1 260px; min-width: 0; padding: 14px 16px; font: inherit; font-size: 16px;
-    font-family: var(--font-mono); letter-spacing: 0.04em;
+    font-family: var(--font-mono); letter-spacing: 0;
     color: var(--ink); background: var(--bg-elev);
     border: 1px solid var(--line-strong); border-radius: 8px;
   }
@@ -148,7 +148,7 @@ const VERIFY_API = 'https://script.google.com/macros/s/AKfycbxtIbw40PfP3O6V2Mtie
   .vf-row input:focus-visible { outline: 3px solid var(--teaching); outline-offset: 2px; }
   .vf-btn {
     padding: 14px 22px; font: inherit; font-weight: 700; cursor: pointer;
-    font-family: var(--font-mono); font-size: var(--t-mono); letter-spacing: 0.16em; text-transform: uppercase;
+    font-family: var(--font-mono); font-size: var(--t-mono); letter-spacing: 0;
     color: #141414; background: var(--teaching); border: 0; border-radius: 8px;
     transition: filter 0.2s, gap 0.2s;
   }
@@ -165,7 +165,7 @@ const VERIFY_API = 'https://script.google.com/macros/s/AKfycbxtIbw40PfP3O6V2Mtie
   .vf-out p { color: var(--ink-mid); line-height: 1.6; margin: 0; }
   .vf-out a { color: var(--ink); }
   .vf-kicker {
-    font-size: var(--t-mono-sm); letter-spacing: 0.18em; text-transform: uppercase;
+    font-size: var(--t-mono-sm); letter-spacing: 0;
     margin-bottom: 12px !important; color: var(--ink-faint) !important;
   }
   .vf-ok { border-left-color: var(--success); }
@@ -176,6 +176,6 @@ const VERIFY_API = 'https://script.google.com/macros/s/AKfycbxtIbw40PfP3O6V2Mtie
   .vf-name { font-size: clamp(26px, 3.4vw, 34px) !important; line-height: 1.1; }
   .vf-statement { color: var(--ink) !important; font-size: 16.5px; margin-bottom: 20px !important; }
   .vf-facts { margin: 0; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 14px; }
-  .vf-fact dt { font-size: var(--t-mono-sm); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 4px; }
+  .vf-fact dt { font-size: var(--t-mono-sm); letter-spacing: 0; color: var(--ink-faint); margin-bottom: 4px; }
   .vf-fact dd { margin: 0; font-weight: 600; color: var(--ink); }
 </style>

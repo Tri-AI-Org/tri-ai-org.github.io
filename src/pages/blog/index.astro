@@ -38,7 +38,7 @@ const fmtShort = (d: Date) =>
           <p class="news-stat mono">
             <span class="news-stat-num">{items.length}</span>
             {items.length === 1 ? 'entry' : 'entries'}
-            <span class="news-stat-sep" aria-hidden="true">·</span>
+            <span class="news-stat-sep" aria-hidden="true">/</span>
             From {oldestYear} to today
           </p>
         )}
@@ -133,8 +133,7 @@ const fmtShort = (d: Date) =>
   }
   .press-outlet {
     font-size: var(--t-mono);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--gold-deep);
     font-weight: 700;
   }
@@ -160,8 +159,7 @@ const fmtShort = (d: Date) =>
   }
   .eyebrow {
     font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
     margin-bottom: 14px;
   }
@@ -188,8 +186,7 @@ const fmtShort = (d: Date) =>
     align-items: baseline;
     gap: 12px;
     font-size: var(--t-mono);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-mid);
   }
   .news-stat-num {
@@ -222,8 +219,7 @@ const fmtShort = (d: Date) =>
   }
   .news-date {
     font-size: var(--t-mono);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
   }
   .news-row-title {

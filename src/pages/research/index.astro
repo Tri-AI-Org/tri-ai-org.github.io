@@ -35,7 +35,7 @@ const fmt = (d: Date) =>
           {researchProgs.map((p, i) => (
             <>
               <a href={`/research/initiatives/${p.id}`} class="hero-r-current-item">{p.data.title}</a>
-              {i < researchProgs.length - 1 && <span class="hero-r-current-sep" aria-hidden="true">·</span>}
+              {i < researchProgs.length - 1 && <span class="hero-r-current-sep" aria-hidden="true">/</span>}
             </>
           ))}
         </p>
@@ -132,8 +132,7 @@ const fmt = (d: Date) =>
     align-items: baseline;
     gap: 14px;
     font-size: var(--t-mono);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
   }
   .hero-r-current-label {
     color: var(--ink-faint);
@@ -207,8 +206,7 @@ const fmt = (d: Date) =>
   .r-card-link {
     font-size: 12px;
     font-family: var(--font-mono);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink);
   }
 

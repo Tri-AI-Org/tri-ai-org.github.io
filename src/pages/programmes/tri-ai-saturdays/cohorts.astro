@@ -23,9 +23,9 @@ const yearsRange = cohorts.length > 0
     <!-- Breadcrumb -->
     <nav class="ca-bread container" aria-label="Breadcrumb">
       <a href="/programmes">Teaching</a>
-      <span aria-hidden="true">·</span>
+      <span aria-hidden="true">/</span>
       {programme && <a href={`/programmes/${programme.id}`}>{programme.data.title}</a>}
-      <span aria-hidden="true">·</span>
+      <span aria-hidden="true">/</span>
       <span class="tag tag-teaching">Cohort archive</span>
     </nav>
 
@@ -108,8 +108,7 @@ const yearsRange = cohorts.length > 0
     padding-bottom: 8px;
     font-family: var(--font-mono);
     font-size: var(--t-mono);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
   }
   .ca-bread a { color: var(--ink-mid); text-decoration: none; }
@@ -161,8 +160,7 @@ const yearsRange = cohorts.length > 0
   }
   .ca-stat-label {
     font-size: var(--t-mono-sm);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
   }
 
@@ -192,8 +190,7 @@ const yearsRange = cohorts.length > 0
     gap: 8px;
     margin-top: 14px;
     font-size: var(--t-mono);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
     transition: color 0.2s, gap 0.2s var(--ease-quick);
   }
@@ -203,8 +200,7 @@ const yearsRange = cohorts.length > 0
   }
   .ca-partner {
     font-size: var(--t-mono-sm);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--gold-deep);
     background: var(--gold-light);
     padding: 3px 8px;
@@ -224,20 +220,19 @@ const yearsRange = cohorts.length > 0
   }
   .ca-num {
     font-size: var(--t-mono);
-    letter-spacing: 0.2em;
+    letter-spacing: 0;
     color: var(--teaching);
     font-weight: 700;
   }
   .ca-year {
     font-size: var(--t-mono-sm);
-    letter-spacing: 0.2em;
+    letter-spacing: 0;
     color: var(--ink-faint);
   }
   .ca-badge {
     font-family: var(--font-mono);
     font-size: var(--t-mono-xs);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     padding: 3px 8px;
     border-radius: 4px;
   }
@@ -280,8 +275,7 @@ const yearsRange = cohorts.length > 0
   .ca-link {
     font-family: var(--font-mono);
     font-size: var(--t-mono);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink);
     text-decoration: none;
     padding-bottom: 2px;

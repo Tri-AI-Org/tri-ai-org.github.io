@@ -24,7 +24,7 @@ const fmt = (date: Date) =>
     <div class="container news-head">
       <p class="news-bread">
         <a href="/blog">Blog</a>
-        <span aria-hidden="true">·</span>
+        <span aria-hidden="true">/</span>
         <span class={`tag tag-${d.division === 'parent' ? 'gold' : d.division}`}>{d.division}</span>
       </p>
       <p class="news-date mono">{fmt(d.date)}</p>
@@ -83,8 +83,7 @@ const fmt = (date: Date) =>
     margin-bottom: 22px;
     font-family: var(--font-mono);
     font-size: var(--t-mono);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
     justify-content: center;
   }

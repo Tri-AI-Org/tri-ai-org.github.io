@@ -160,19 +160,19 @@ const statusLabels: Record<string, string> = {
               {d.instructors && d.instructors.length > 0 && (
                 <div class="ch-credit-block">
                   <p class="mono ch-credit-label">Instructors</p>
-                  <p class="ch-credit-list">{d.instructors.join(' · ')}</p>
+                  <p class="ch-credit-list">{d.instructors.join(', ')}</p>
                 </div>
               )}
               {d.practicalInstructors && d.practicalInstructors.length > 0 && (
                 <div class="ch-credit-block">
                   <p class="mono ch-credit-label">Practical instructors</p>
-                  <p class="ch-credit-list">{d.practicalInstructors.join(' · ')}</p>
+                  <p class="ch-credit-list">{d.practicalInstructors.join(', ')}</p>
                 </div>
               )}
               {d.mentors && d.mentors.length > 0 && (
                 <div class="ch-credit-block">
                   <p class="mono ch-credit-label">Mentors</p>
-                  <p class="ch-credit-list">{d.mentors.join(' · ')}</p>
+                  <p class="ch-credit-list">{d.mentors.join(', ')}</p>
                 </div>
               )}
               {(d.organizingLead || d.organizingCoLead || d.organizingSupports?.length) && (
@@ -180,8 +180,8 @@ const statusLabels: Record<string, string> = {
                   <p class="mono ch-credit-label">Organising team</p>
                   <p class="ch-credit-list">
                     {d.organizingLead && <><strong>{d.organizingLead}</strong> (lead)</>}
-                    {d.organizingCoLead && <>{' · '}<strong>{d.organizingCoLead}</strong> (co-lead)</>}
-                    {d.organizingSupports && d.organizingSupports.length > 0 && <>{' · '}{d.organizingSupports.join(' · ')}</>}
+                    {d.organizingCoLead && <>{', '}<strong>{d.organizingCoLead}</strong> (co-lead)</>}
+                    {d.organizingSupports && d.organizingSupports.length > 0 && <>{', '}{d.organizingSupports.join(', ')}</>}
                   </p>
                 </div>
               )}
@@ -284,8 +284,7 @@ const statusLabels: Record<string, string> = {
     font-weight: 600;
     color: var(--ink);
     font-size: 12px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    letter-spacing: 0;
   }
   .ch-prose tr:last-child td { border-bottom: none; }
 
@@ -298,8 +297,7 @@ const statusLabels: Record<string, string> = {
   .ch-credit-block { margin-bottom: 24px; }
   .ch-credit-label {
     font-size: var(--t-mono);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
     margin-bottom: 8px;
   }
@@ -316,8 +314,7 @@ const statusLabels: Record<string, string> = {
   }
   .ch-bread {
     font-size: var(--t-mono);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
     margin-bottom: 24px;
     display: flex;
@@ -338,7 +335,7 @@ const statusLabels: Record<string, string> = {
   .ch-num {
     font-size: 13px;
     font-weight: 700;
-    letter-spacing: 0.18em;
+    letter-spacing: 0;
     color: var(--teaching);
     background: var(--teaching-light);
     padding: 4px 12px;
@@ -354,8 +351,7 @@ const statusLabels: Record<string, string> = {
     align-items: center;
     gap: 8px;
     font-size: var(--t-mono);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-mid);
   }
   .ch-status-dot {
@@ -380,8 +376,7 @@ const statusLabels: Record<string, string> = {
 
   .ch-year {
     font-size: var(--t-mono);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
   }
 
@@ -414,8 +409,7 @@ const statusLabels: Record<string, string> = {
   }
   .ch-fact dt {
     font-size: var(--t-mono-sm);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
     margin-bottom: 6px;
   }
@@ -455,8 +449,7 @@ const statusLabels: Record<string, string> = {
   .ch-side { position: sticky; top: 80px; }
   .ch-toc-label {
     font-size: var(--t-mono);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
     margin-bottom: 16px;
   }
@@ -509,8 +502,7 @@ const statusLabels: Record<string, string> = {
   .ch-nav-eyebrow {
     display: block;
     font-size: var(--t-mono);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
     margin-bottom: 4px;
   }

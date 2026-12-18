@@ -51,7 +51,7 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
       <div class="container">
         <p class="prog-hd-bread">
           <a href="/programmes">Programmes</a>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true">/</span>
           <span class="prog-hd-div">{d.division}</span>
         </p>
         <h1 class="prog-hd-title">{d.title}</h1>
@@ -301,8 +301,7 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
     gap: 8px;
     font-family: var(--font-mono);
     font-size: var(--t-mono);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
     margin-bottom: 18px;
   }
@@ -390,8 +389,7 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
   }
   .prog-fact dt {
     font-size: var(--t-mono-sm);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
     margin-bottom: 6px;
   }
@@ -417,13 +415,11 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
   .coh-eyebrow {
     color: var(--teaching);
     font-weight: 700;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    letter-spacing: 0;
   }
   .coh-all {
     font-size: var(--t-mono-sm);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-mid);
     text-decoration: none;
     border-bottom: 1px solid var(--line-strong);
@@ -455,20 +451,19 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
     color: var(--teaching);
     font-weight: 700;
     font-size: var(--t-mono);
-    letter-spacing: 0.14em;
+    letter-spacing: 0;
   }
-  .coh-year { color: var(--ink-faint); font-size: var(--t-mono-sm); letter-spacing: 0.14em; }
+  .coh-year { color: var(--ink-faint); font-size: var(--t-mono-sm); letter-spacing: 0; }
   .coh-badge {
     font-size: var(--t-mono-xs);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--teaching);
     background: var(--teaching-light);
     padding: 2px 8px;
     border-radius: 3px;
     font-weight: 700;
   }
-  .coh-partner { color: var(--ink-mid); font-size: var(--t-mono-sm); letter-spacing: 0.1em; text-transform: uppercase; }
+  .coh-partner { color: var(--ink-mid); font-size: var(--t-mono-sm); letter-spacing: 0; }
   .coh-current-title {
     font-size: clamp(18px, 2vw, 22px);
     font-weight: 700;
@@ -478,8 +473,7 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
   }
   .coh-current-cta {
     font-size: var(--t-mono-sm);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-mid);
   }
   .coh-current:hover .coh-current-cta { color: var(--teaching); }
@@ -503,8 +497,8 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
     transition: border-color 0.2s, background 0.2s;
   }
   .coh-pill:hover { border-color: var(--teaching); background: var(--teaching-light); }
-  .coh-pill-num { color: var(--ink); font-weight: 700; font-size: var(--t-mono-sm); letter-spacing: 0.12em; }
-  .coh-pill-year { color: var(--ink-faint); font-size: var(--t-mono-xs); letter-spacing: 0.12em; }
+  .coh-pill-num { color: var(--ink); font-weight: 700; font-size: var(--t-mono-sm); letter-spacing: 0; }
+  .coh-pill-year { color: var(--ink-faint); font-size: var(--t-mono-xs); letter-spacing: 0; }
 
   /* ─── Body grid with TOC sidebar ─── */
   .prog-body-sec { padding-top: clamp(48px, 6vw, 80px); }

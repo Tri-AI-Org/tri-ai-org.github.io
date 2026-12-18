@@ -48,7 +48,7 @@ const oldestYear = past.length > 0
           <p class="ev-stat mono">
             <span class="ev-stat-num">{past.length}</span>
             past {past.length === 1 ? 'event' : 'events'}
-            <span class="ev-stat-sep" aria-hidden="true">·</span>
+            <span class="ev-stat-sep" aria-hidden="true">/</span>
             From {oldestYear} to today
           </p>
         )}
@@ -72,7 +72,7 @@ const oldestYear = past.length > 0
                   <div class="ev-card-body">
                     <p class="ev-card-meta mono">
                       {fmtRange(e.data.date, e.data.endDate)}
-                      <span class="ev-card-sep" aria-hidden="true">·</span>
+                      <span class="ev-card-sep" aria-hidden="true">/</span>
                       {e.data.location}
                     </p>
                     <h3 class="ev-card-title">{e.data.title}</h3>
@@ -99,7 +99,7 @@ const oldestYear = past.length > 0
                   <div class="ev-card-body">
                     <p class="ev-card-meta mono">
                       {fmtRange(e.data.date, e.data.endDate)}
-                      <span class="ev-card-sep" aria-hidden="true">·</span>
+                      <span class="ev-card-sep" aria-hidden="true">/</span>
                       {e.data.location}
                     </p>
                     <h3 class="ev-card-title">{e.data.title}</h3>
@@ -121,8 +121,7 @@ const oldestYear = past.length > 0
   .ev-head { max-width: 720px; padding-block: clamp(40px, 6vw, 72px) 48px; }
   .eyebrow {
     font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
     margin-bottom: 14px;
   }
@@ -135,7 +134,7 @@ const oldestYear = past.length > 0
     margin-bottom: 18px;
   }
   .ev-lede { font-size: 16.5px; line-height: 1.6; color: var(--ink-mid); }
-  .ev-stat { margin-top: 20px; color: var(--ink-faint); font-size: var(--t-mono-sm); letter-spacing: 0.1em; }
+  .ev-stat { margin-top: 20px; color: var(--ink-faint); font-size: var(--t-mono-sm); letter-spacing: 0; }
   .ev-stat-num { color: var(--gold-deep); font-weight: 700; }
   [data-theme='dark'] .ev-stat-num { color: var(--gold); }
   .ev-stat-sep { margin-inline: 10px; }
@@ -144,8 +143,7 @@ const oldestYear = past.length > 0
   .ev-group { margin-bottom: 56px; }
   .ev-group-h {
     font-size: var(--t-mono);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--gold-deep);
     font-weight: 700;
     margin-bottom: 24px;
@@ -194,8 +192,7 @@ const oldestYear = past.length > 0
     top: 12px;
     left: 12px;
     font-size: var(--t-mono-xs);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink);
     background: var(--bg);
     padding: 4px 10px;

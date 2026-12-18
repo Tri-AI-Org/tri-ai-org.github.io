@@ -40,7 +40,7 @@ const kindLabel: Record<string, string> = {
       <div class="container">
         <p class="evd-bread">
           <a href="/events">Events</a>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true">/</span>
           <span>{kindLabel[d.kind]}</span>
         </p>
         <h1 class="evd-title">{d.title}</h1>
@@ -118,8 +118,7 @@ const kindLabel: Record<string, string> = {
     gap: 8px;
     font-family: var(--font-mono);
     font-size: var(--t-mono);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
     margin-bottom: 18px;
   }
@@ -149,8 +148,7 @@ const kindLabel: Record<string, string> = {
   }
   .evd-fact dt {
     font-size: var(--t-mono-sm);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
     margin-bottom: 6px;
   }
@@ -217,8 +215,7 @@ const kindLabel: Record<string, string> = {
   .evd-gallery-sec { padding-block: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line); }
   .evd-gallery-h {
     font-size: var(--t-mono);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--gold-deep);
     font-weight: 700;
     margin-bottom: 24px;
@@ -253,8 +250,7 @@ const kindLabel: Record<string, string> = {
   .evd-back { padding-block: 24px clamp(32px, 5vw, 56px); }
   .evd-back-link {
     font-size: var(--t-mono-sm);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-mid);
     text-decoration: none;
   }
