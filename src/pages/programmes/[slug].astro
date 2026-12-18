@@ -72,10 +72,12 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
             {heroChips.length > 0 && (
               <ul class="pf-chips">{heroChips.map(c => <li>{c}</li>)}</ul>
             )}
-            {!nextSession && (d.applyUrl || lumaUrl) && (
+            {!nextSession && (d.applyUrl || lumaUrl || d.kind === 'cohort' || d.githubUrl) && (
               <div class="pf-actions">
                 {d.applyUrl && <a href={d.applyUrl} class="btn btn-primary btn-arrow">Apply</a>}
                 {lumaUrl && <a href={lumaUrl} target="_blank" rel="noopener" class="btn btn-primary btn-arrow">Register on Luma</a>}
+                {d.kind === 'cohort' && <a href={`/programmes/${programme.id}/cohorts`} class="btn pf-btn-light btn-arrow">All cohorts</a>}
+                {d.githubUrl && <a href={d.githubUrl} target="_blank" rel="noopener" class="btn pf-btn-light btn-arrow">GitHub</a>}
               </div>
             )}
           </div>
@@ -231,7 +233,7 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
       </section>
     )}
 
-    {hasSections && <Sections sections={sections} division={d.division} />}
+    {hasSections && <div class="pf-sections"><Sections sections={sections} division={d.division} /></div>}
 
     {hasSections && hasBody && (
       <section class="section pf-about">
@@ -293,6 +295,8 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
   .pf-chips { list-style: none; padding: 0; margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
   .pf-chips li { font-size: 15px; padding: 5px 14px; border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; }
   .pf-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .pf-btn-light { color: #FAFAFA; border: 1px solid rgba(255,255,255,0.45); background: transparent; }
+  .pf-btn-light:hover { border-color: #FAFAFA; color: #FAFAFA; }
   .pf-card { flex: 1 1 400px; min-width: 0; max-width: 520px; background: var(--bg-elev); color: var(--ink); border-radius: 16px; overflow: hidden; }
   .pf-card-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
   .pf-card-body { padding: 24px 28px 28px; }
@@ -301,6 +305,7 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
   .pf-card-who { margin-top: 6px; color: var(--ink-mid); }
   .pf-card-foot { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
   .pf-card-foot span { color: var(--ink-mid); }
+  .coh-sec + .pf-sections { margin-top: 32px; border-top: 1px solid var(--line); }
   .pf-about-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; }
   .pf-about-h { font-size: var(--t-display-m); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; }
   @media (max-width: 860px) { .pf-about-in { grid-template-columns: 1fr; gap: 16px; } }
