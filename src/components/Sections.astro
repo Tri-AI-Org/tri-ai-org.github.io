@@ -104,7 +104,9 @@ const mdi = (s?: string) => (s ? (marked.parseInline(s, { async: false }) as str
               <div class={`sx-grid ${s.items.length === 5 ? 'sx-grid-5' : s.items.length > 5 ? 'sx-grid-3' : s.items.length === 4 ? 'sx-grid-4' : 'sx-grid-3'}`}>
                 {s.items.map((c, j) => {
                   // A card with its own link list can't also be one big link.
-                  const Tag = c.url && !c.links.length ? 'a' : 'div';
+                  // Entries cached by an older build may not carry `links` yet.
+                  const links = c.links ?? [];
+                  const Tag = c.url && !links.length ? 'a' : 'div';
                   const hi = s.highlightFirst && j === 0;
                   return (
                     <Tag href={Tag === 'a' ? c.url : undefined} class={`sx-card ${hi ? 'sx-card-hi' : ''} ${Tag === 'a' ? 'sx-card-link' : ''}`} target={Tag === 'a' && isExternal(c.url) ? '_blank' : undefined} rel={Tag === 'a' && isExternal(c.url) ? 'noopener' : undefined}>
@@ -112,9 +114,9 @@ const mdi = (s?: string) => (s ? (marked.parseInline(s, { async: false }) as str
                       {c.eyebrow && <p class="sx-card-eyebrow">{c.eyebrow}</p>}
                       <h3 class="sx-card-title sx-card-title-lg">{c.title}</h3>
                       {c.text && <p class="sx-card-text">{c.text}</p>}
-                      {(c.links.length > 0 || (c.url && Tag === 'div')) && (
+                      {(links.length > 0 || (c.url && Tag === 'div')) && (
                         <p class="sx-card-links">
-                          {[...(c.url && Tag === 'div' ? [{ label: 'Open', url: c.url }] : []), ...c.links].map(l => (
+                          {[...(c.url && Tag === 'div' ? [{ label: 'Open', url: c.url }] : []), ...links].map(l => (
                             <a href={l.url} target={isExternal(l.url) ? '_blank' : undefined} rel={isExternal(l.url) ? 'noopener' : undefined}>{l.label} <span aria-hidden="true">→</span></a>
                           ))}
                         </p>
