@@ -68,7 +68,7 @@ sections:
       - eyebrow: Capstones
         title: Dozens of team projects
         text: From cholera risk mapping to tokenisers for African languages.
-        url: /programmes/tri-ai-saturdays/cohorts/
+        url: /programmes/tri-ai-saturdays/#cohorts
         color: teaching
   - type: cta
     heading: Cohort 11 is next.
