@@ -8,14 +8,12 @@ const cohorts = (await getCollection('cohorts'))
   .sort((a, b) => b.data.number - a.data.number);
 
 const programme = await getEntry('programmes', 'tri-ai-saturdays');
-const [latest, ...earlier] = cohorts;
 const firstYear = cohorts.length ? Math.min(...cohorts.map(c => c.data.year)) : undefined;
 
 // "Cohort 9 - Flipped" reads as "Flipped" next to a big 09.
 const shortTitle = (c: typeof cohorts[number]) =>
   (c.data.title ?? '').replace(/^Cohort\s*\d+\s*[-–:]?\s*/i, '').trim() || `Cohort ${c.data.number}`;
 const pad = (n: number) => String(n).padStart(2, '0');
-const tones = ['teaching', 'research', 'innovation', 'gold'];
 const statusLabel: Record<string, string> = { running: 'Running now', upcoming: 'Upcoming', completed: 'Completed' };
 const meta = (c: typeof cohorts[number]) =>
   c.data.teamsCount ? `${c.data.teamsCount} capstone teams`
@@ -28,8 +26,8 @@ const meta = (c: typeof cohorts[number]) =>
   title="Cohort archive - TRI AI Saturdays"
   description="A public archive of every cohort run by TRI AI Saturdays - projects, dates, and outcomes."
 >
-  <article class="ca">
-    <header class="container ca-head">
+  <article class="ca container">
+    <header class="ca-head">
       <nav class="ca-bread" aria-label="Breadcrumb">
         <a href="/programmes">Programmes</a>
         <span aria-hidden="true">/</span>
@@ -37,64 +35,34 @@ const meta = (c: typeof cohorts[number]) =>
         <span aria-hidden="true">/</span>
         <span>Cohorts</span>
       </nav>
-      <div class="ca-head-row">
-        <h1 class="ca-title">Every cohort{firstYear && <> since {firstYear}</>}, <span class="ca-em">on the record.</span></h1>
-        <p class="ca-lede">Each cohort has its own page with the curriculum, the people who taught it and the projects the teams shipped.</p>
-      </div>
+      <h1 class="ca-title">Cohort archive</h1>
+      <p class="ca-lede">
+        {cohorts.length} cohorts{firstYear && <> since {firstYear}</>}. Each one has a page with its curriculum, the people who taught it and what the teams built.
+      </p>
     </header>
 
     {cohorts.length === 0 ? (
-      <p class="container empty">Cohort entries will appear here. Add them via /admin.</p>
+      <p class="empty">Cohort entries will appear here. Add them via /admin.</p>
     ) : (
-      <>
-        <section class="container ca-feature-sec">
-          <a href={`/programmes/tri-ai-saturdays/cohorts/${latest.data.number}`} class="ca-feature">
-            {latest.data.cover
-              ? <img src={latest.data.cover} alt="" class="ca-feature-img" />
-              : <span class="ca-feature-img ca-tone-teaching" aria-hidden="true"></span>}
-            <div class="ca-feature-body">
-              <div class="ca-chips">
-                <span class="ca-chip ca-chip-acc">Latest cohort</span>
-                {latest.data.partner && <span class="ca-chip">With {latest.data.partner}</span>}
-                {latest.data.status !== 'completed' && <span class="ca-chip">{statusLabel[latest.data.status]}</span>}
-              </div>
-              <p class="ca-feature-num">{pad(latest.data.number)}</p>
-              <h2 class="ca-feature-title">{shortTitle(latest)}</h2>
-              <p class="ca-feature-sum">{latest.data.summary}</p>
-              <div class="ca-feature-foot">
-                <span><strong>{latest.data.year}</strong></span>
-                {latest.data.duration && <span>{latest.data.duration}</span>}
-                {latest.data.format && <span>{latest.data.format}</span>}
-                <span class="ca-feature-cta">Open cohort page <span aria-hidden="true">→</span></span>
-              </div>
-            </div>
-          </a>
-        </section>
-
-        {earlier.length > 0 && (
-          <section class="container ca-grid-sec">
-            <h2 class="ca-sub">Earlier cohorts</h2>
-            <ul class="ca-grid">
-              {earlier.map((c, i) => (
-                <li>
-                  <a href={`/programmes/tri-ai-saturdays/cohorts/${c.data.number}`} class="ca-card">
-                    <span class={`ca-card-top ca-tone-${tones[i % tones.length]}`}>
-                      {c.data.cover && <img src={c.data.cover} alt="" loading="lazy" />}
-                      <span class="ca-card-num">{pad(c.data.number)}</span>
-                      <span class="ca-card-year">{c.data.year}</span>
-                    </span>
-                    <span class="ca-card-body">
-                      <span class="ca-card-title">{shortTitle(c)}</span>
-                      <span class="ca-card-sum">{c.data.summary}</span>
-                      {meta(c) && <span class="ca-card-meta">{meta(c)}</span>}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-      </>
+      <ol class="ca-list">
+        {cohorts.map((c) => (
+          <li>
+            <a href={`/programmes/tri-ai-saturdays/cohorts/${c.data.number}`} class="ca-row">
+              <span class="ca-num">{pad(c.data.number)}</span>
+              <span class="ca-main">
+                <span class="ca-name">
+                  {shortTitle(c)}
+                  {c.data.status !== 'completed' && <span class="ca-status">{statusLabel[c.data.status]}</span>}
+                </span>
+                <span class="ca-sum">{c.data.summary}</span>
+              </span>
+              <span class="ca-year">{c.data.year}</span>
+              <span class="ca-meta">{meta(c)}</span>
+              <span class="ca-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ol>
     )}
   </article>
 
@@ -102,46 +70,32 @@ const meta = (c: typeof cohorts[number]) =>
 </Base>
 
 <style>
-  .ca { padding-bottom: 88px; }
-  .ca-head { padding-top: 56px; padding-bottom: 40px; }
+  .ca { padding-top: 48px; padding-bottom: 88px; }
   .ca-bread { display: flex; flex-wrap: wrap; gap: 8px; font-size: 15px; color: var(--ink-mid); }
   .ca-bread a { color: var(--ink); }
-  .ca-head-row { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; }
-  .ca-title { flex: 1 1 560px; font-size: var(--t-display-l); line-height: 1.06; font-weight: 700; letter-spacing: -0.02em; }
-  .ca-em { color: #B84A0E; }
-  [data-theme='dark'] .ca-em { color: var(--teaching-text); }
-  .ca-lede { flex: 1 1 320px; color: var(--ink-mid); font-size: 18px; }
+  .ca-title { margin-top: 16px; font-size: 44px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
+  .ca-lede { margin-top: 10px; max-width: 640px; color: var(--ink-mid); font-size: 18px; }
 
-  .ca-feature { display: flex; flex-wrap: wrap; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; color: var(--ink); text-decoration: none; transition: border-color .2s var(--ease-quick); }
-  .ca-feature:hover { border-color: var(--line-strong); }
-  .ca-feature-img { flex: 1 1 480px; min-width: 0; min-height: 320px; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
-  .ca-feature-body { flex: 1 1 380px; min-width: 0; padding: 36px 40px; display: flex; flex-direction: column; gap: 12px; }
-  .ca-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .ca-chip { font-size: 14px; padding: 4px 12px; border-radius: 999px; background: var(--bg-soft); }
-  .ca-chip-acc { background: var(--teaching-light); color: #B84A0E; font-weight: 600; }
-  [data-theme='dark'] .ca-chip-acc { color: var(--teaching-text); }
-  .ca-feature-num { margin-top: 6px; font-size: 88px; line-height: .9; font-weight: 800; color: #C2410C; letter-spacing: -0.03em; }
-  [data-theme='dark'] .ca-feature-num { color: var(--teaching-text); }
-  .ca-feature-title { font-size: var(--t-h1); line-height: 1.2; font-weight: 700; }
-  .ca-feature-sum { color: var(--ink-mid); }
-  .ca-feature-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; }
-  .ca-feature-cta { margin-left: auto; font-weight: 600; }
+  .ca-list { list-style: none; padding: 0; margin-top: 40px; border-top: 1px solid var(--line-strong); }
+  .ca-list li { border-bottom: 1px solid var(--line); }
+  .ca-row { display: grid; grid-template-columns: 72px minmax(0, 1fr) 64px 180px 24px; gap: 24px; align-items: baseline; padding: 22px 4px; color: var(--ink); text-decoration: none; transition: background .15s var(--ease-quick); }
+  .ca-row:hover { background: var(--bg-soft); }
+  .ca-row:hover .ca-arrow { transform: translateX(3px); }
+  .ca-num { font-size: 32px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; color: var(--ink-mid); font-variant-numeric: tabular-nums; }
+  .ca-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .ca-name { font-size: 19px; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .ca-status { font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--teaching-light); color: #B84A0E; }
+  [data-theme='dark'] .ca-status { color: var(--teaching-text); }
+  .ca-sum { font-size: 15px; line-height: 1.5; color: var(--ink-mid); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ca-year { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ca-meta { font-size: 15px; color: var(--ink-mid); }
+  .ca-arrow { transition: transform .15s var(--ease-quick); }
 
-  .ca-grid-sec { margin-top: 56px; }
-  .ca-sub { font-size: var(--t-h1); font-weight: 700; }
-  .ca-grid { list-style: none; padding: 0; margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
-  .ca-card { height: 100%; display: flex; flex-direction: column; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; color: var(--ink); text-decoration: none; transition: transform .2s var(--ease-quick), border-color .2s var(--ease-quick); }
-  .ca-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
-  .ca-card-top { position: relative; aspect-ratio: 16 / 9; display: flex; align-items: flex-end; justify-content: space-between; padding: 14px 18px; color: #fff; }
-  .ca-card-top img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.6); }
-  .ca-card-num { position: relative; font-size: 60px; line-height: .85; font-weight: 800; letter-spacing: -0.03em; }
-  .ca-card-year { position: relative; font-weight: 600; }
-  .ca-tone-teaching { background: #C2410C; }
-  .ca-tone-research { background: var(--research); }
-  .ca-tone-innovation { background: #0F7A70; }
-  .ca-tone-gold { background: var(--gold-deep); }
-  .ca-card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-  .ca-card-title { font-size: 19px; font-weight: 700; }
-  .ca-card-sum { font-size: 15px; line-height: 1.5; color: var(--ink-mid); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .ca-card-meta { margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 600; }
+  @media (max-width: 760px) {
+    .ca-row { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 6px 16px; }
+    .ca-num { font-size: 24px; grid-row: span 2; }
+    .ca-year { grid-column: 3; grid-row: 1; }
+    .ca-meta { grid-column: 2 / 4; }
+    .ca-arrow { display: none; }
+  }
 </style>
