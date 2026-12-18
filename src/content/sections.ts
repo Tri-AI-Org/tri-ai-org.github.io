@@ -55,6 +55,8 @@ const cards = z.object({
     title: z.string(),
     text: z.string().optional(),
     url: z.string().optional(),
+    // Several links on one card, e.g. Slides / Video / Code for a project.
+    links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
     color: z.enum(['none', 'gold', 'teaching', 'research', 'innovation', 'ink']).default('none'),
   })).default([]),
 });
