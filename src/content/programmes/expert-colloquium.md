@@ -14,6 +14,65 @@ location: Virtual
 cadence: Monthly
 lumaCalendar: cal-XH40mIejswsUOLU
 order: 5
+sections:
+  - type: sessions
+    heading: Coming up
+    pastHeading: Watch past talks
+    allUrl: https://luma.com/calendar/cal-XH40mIejswsUOLU
+    allLabel: Full calendar on Luma
+    recordingsUrl: https://youtube.com/playlist?list=PLD0HH4Qq3rcenFbTYET7gPjkiVaSPyBry
+    featureNext: true
+    items:
+      - title: What Archivi.ng teaches us about context and history
+        speaker: Fu’ad Lawal
+        affiliation: Archivi.ng
+        date: 2026-11-28
+        theme: AI in industry and product
+        recordingUrl: https://www.youtube.com/live/geQTYwglYr4
+      - title: Market design for social good
+        speaker: Irene Lo
+        affiliation: Stanford University
+        date: 2021-05-22
+        recordingUrl: https://www.youtube.com/watch?v=1siPyC2olz8
+      - title: Interpretability
+        speaker: Julius Adebayo
+        affiliation: MIT, now Guide Labs
+        date: 2021-04-24
+        recordingUrl: https://www.youtube.com/watch?v=81EnhMIWlzI
+      - title: In conversation with Kọ́lá Túbọ̀sún
+        speaker: Kọ́lá Túbọ̀sún
+        affiliation: Linguist and writer
+        date: 2021-03-20
+        recordingUrl: https://www.youtube.com/watch?v=v61yX2idMys
+      - title: In conversation with Luis Serrano
+        speaker: Luis Serrano
+        affiliation: Author of Grokking Machine Learning
+        date: 2021-01-30
+        recordingUrl: https://www.youtube.com/watch?v=WeZxNJRmyx4
+  - type: cards
+    heading: Five themes, in rotation
+    items:
+      - title: Research frontiers
+        text: Large language models, diffusion models, RLHF, multimodal AI, graph neural networks and in-context learning.
+        color: research
+      - title: AI for Africa
+        text: African NLP, speech and accent technology, African datasets, AI for health, agriculture and climate.
+        color: teaching
+      - title: AI in industry and product
+        text: MLOps, evaluation, responsible AI in production, startup journeys and careers in AI engineering.
+        color: innovation
+      - title: Ethics, policy and governance
+        text: Bias and fairness, AI policy in Africa, data sovereignty, accountability, safety and privacy.
+        color: gold
+      - title: Inspiration and pathways
+        text: Career journeys, community building, research culture and mentorship.
+        color: ink
+  - type: cta
+    heading: Want to speak, or know someone who should?
+    text: We invite researchers and engineers working on any of the five themes.
+    buttonLabel: Suggest a speaker
+    buttonUrl: /contact
+    tone: gold
 ---
 
 ## What it is
@@ -24,20 +83,3 @@ Colloquia close the loop between TRI AI's learners and the people producing the 
 
 ## Who attends
 Open to TRI AI cohort graduates, partner institution students, and invited members of the wider community. Registration is free on [Luma](https://luma.com/calendar/cal-XH40mIejswsUOLU).
-
-## Themes
-The series rotates through five themes.
-
-* **Research frontiers.** State-of-the-art ML and AI research: large language models, diffusion models, RLHF, multi-modal AI, graph neural networks, and in-context learning.
-* **AI for Africa.** African NLP, speech and accent technology, African datasets, AI for healthcare, agriculture and climate, and local language models.
-* **AI in industry and product.** Building and deploying AI products: MLOps, evaluation, responsible AI in production, startup journeys, and careers in AI engineering.
-* **Ethics, policy, and governance.** Bias and fairness, AI policy in Africa, data sovereignty, algorithmic accountability, AI safety, and privacy.
-* **Inspiration and pathways.** Career journeys, community building, research culture, mentorship, and navigating the AI field as an African professional.
-
-## Past colloquia
-A selection of past sessions. Catch up on all of them in the [colloquium playlist](https://youtube.com/playlist?list=PLD0HH4Qq3rcenFbTYET7gPjkiVaSPyBry) or on the [AI Saturdays Lagos YouTube channel](https://www.youtube.com/@AISaturdaysLagos).
-* **Fu’ad Lawal** (28 November 2026). *What Archivi.ng teaches us about context and history.* What archiving Nigerian newspaper history can teach us about context and memory in AI. [Watch on YouTube](https://www.youtube.com/live/geQTYwglYr4?si=Uzlm6tZEIyTsylZx)
-* **Luis Serrano** (30 January 2021). Machine learning educator and author of *Grokking Machine Learning*. [Watch on YouTube](https://www.youtube.com/watch?v=WeZxNJRmyx4)
-* **Kọ́lá Túbọ̀sún** (20 March 2021). Linguist and writer working on Yorùbá language preservation and digital language tools. [Watch on YouTube](https://www.youtube.com/watch?v=v61yX2idMys)
-* **Julius Adebayo** (24 April 2021). *Interpretability.* Then a PhD candidate at MIT working on interpretability and algorithmic fairness; now at Guide Labs. [Watch on YouTube](https://www.youtube.com/watch?v=81EnhMIWlzI)
-* **Irene Lo** (22 May 2021). *Market design for social good: using math, algorithms, and economics to address social problems.* Professor of Management Science and Engineering at Stanford, with ongoing work on resource allocation in public housing and school assignment. [Watch on YouTube](https://www.youtube.com/watch?v=1siPyC2olz8)

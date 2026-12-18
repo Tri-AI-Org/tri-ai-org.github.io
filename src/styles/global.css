@@ -26,7 +26,9 @@
 
   /* Typography */
   --font-sans: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
-  --font-mono: 'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  /* Labels used to be Space Mono in spaced capitals; they are now plain
+     sentence-case sans. Kept as a token so existing rules still resolve. */
+  --font-mono: var(--font-sans);
 
   /* Type scale (digital, per brand spec) */
   /* Three-tier display hierarchy: */
@@ -46,9 +48,9 @@
   /* Mono labels: --t-mono for primary (eyebrows, CTAs, stat labels);
      --t-mono-sm for captions and tightly-packed dense UI.
      Keep tracking moderate - letterforms below 12px get hard to read at wide tracking. */
-  --t-mono: 12px;
-  --t-mono-sm: 11px;
-  --t-mono-xs: 10px;
+  --t-mono: 14px;
+  --t-mono-sm: 13px;
+  --t-mono-xs: 12px;
 
   /* Spacing */
   --space-1: 4px;
@@ -193,8 +195,7 @@ input, textarea, select {
 .mono {
   font-family: var(--font-mono);
   font-size: var(--t-mono);
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--mono-color);
   font-weight: 400;
 }
@@ -202,8 +203,7 @@ input, textarea, select {
 .mono-faint {
   font-family: var(--font-mono);
   font-size: var(--t-mono);
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-faint);
   font-weight: 400;
 }
@@ -316,8 +316,7 @@ p { color: var(--ink-mid); }
   padding: 4px 10px;
   font-family: var(--font-mono);
   font-size: 10px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   border-radius: 4px;
   font-weight: 400;
 }
