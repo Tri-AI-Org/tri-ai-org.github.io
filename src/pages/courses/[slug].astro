@@ -22,7 +22,7 @@ const d = course.data;
       <div class="container">
         <p class="course-bread">
           <a href="/courses">Courses</a>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true">/</span>
           <span class="tag tag-teaching">{d.track}</span>
           {d.partner && <span class="course-partner">In collaboration with {d.partner}</span>}
         </p>
@@ -100,8 +100,7 @@ const d = course.data;
     flex-wrap: wrap;
     font-family: var(--font-mono);
     font-size: var(--t-mono);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
   }
   .course-bread a { color: var(--ink-mid); }

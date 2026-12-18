@@ -1,0 +1,391 @@
+---
+/**
+ * Sections - renders the `sections` list the team builds in /admin.
+ * One component for every section type so new pages get the house style
+ * without any HTML. Types and fields live in src/content/sections.ts.
+ */
+import { marked } from 'marked';
+import { getCollection } from 'astro:content';
+import { splitSessions, youTubeId, type Section } from '../content/sections';
+
+interface Props {
+  sections: Section[];
+  division?: 'teaching' | 'research' | 'innovation' | 'parent';
+}
+const { sections = [], division = 'parent' } = Astro.props;
+
+// Team photos, so a person added once in Team shows up in any People section.
+const team = await getCollection('team');
+const teamPhoto = new Map(
+  team.filter(t => t.data.photo).map(t => [t.data.name.trim().toLowerCase(), t.data.photo as string])
+);
+
+const md = (s?: string) => (s ? (marked.parse(s, { async: false }) as string) : '');
+const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+const fmtDay = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', timeZone: 'UTC' });
+const fmtMon = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' });
+const fmtFull = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const fmtShort = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const isExternal = (u?: string) => !!u && /^https?:/.test(u);
+---
+
+<div class={`sx sx-${division}`}>
+  {sections.map((s, i) => {
+    const alt = i % 2 === 1;
+    switch (s.type) {
+      case 'text':
+        return (
+          <section class="sx-sec">
+            <div class="container sx-split">
+              {s.heading && <h2 class="sx-h">{s.heading}</h2>}
+              <div class="sx-prose" set:html={md(s.body)} />
+            </div>
+          </section>
+        );
+
+      case 'facts':
+        return (
+          <section class="sx-facts-sec">
+            <div class="container">
+              {s.heading && <h2 class="sx-h sx-h-sm">{s.heading}</h2>}
+              <dl class="sx-facts">
+                {s.items.map(f => (
+                  <div class="sx-fact"><dt>{f.label}</dt><dd>{f.value}</dd></div>
+                ))}
+              </dl>
+            </div>
+          </section>
+        );
+
+      case 'timeline':
+        return (
+          <section class="sx-sec">
+            <div class="container sx-split">
+              <div>
+                <h2 class="sx-h">{s.heading ?? 'Key dates'}</h2>
+                {s.intro && <p class="sx-intro">{s.intro}</p>}
+              </div>
+              <ol class="sx-timeline">
+                {s.items.map(t => (
+                  <li><span class="sx-tl-date">{t.date}</span><span class="sx-tl-label">{t.label}{t.note && <span class="sx-tl-note">{t.note}</span>}</span></li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        );
+
+      case 'modules':
+        return (
+          <section class={`sx-sec ${alt ? 'sx-alt' : ''}`}>
+            <div class="container">
+              <h2 class="sx-h">{s.heading ?? 'What you will learn'}</h2>
+              {s.intro && <p class="sx-intro">{s.intro}</p>}
+              <div class="sx-grid sx-grid-4">
+                {s.items.map(m => (
+                  <div class="sx-card">
+                    {m.label && <p class="sx-card-eyebrow">{m.label}</p>}
+                    <h3 class="sx-card-title">{m.title}</h3>
+                    {m.text && <p class="sx-card-text">{m.text}</p>}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+
+      case 'cards':
+        return (
+          <section class={`sx-sec ${alt ? 'sx-alt' : ''}`}>
+            <div class="container">
+              {s.heading && <h2 class="sx-h">{s.heading}</h2>}
+              {s.intro && <p class="sx-intro">{s.intro}</p>}
+              <div class={`sx-grid ${s.items.length >= 5 ? 'sx-grid-5' : s.items.length === 4 ? 'sx-grid-4' : 'sx-grid-3'}`}>
+                {s.items.map((c, j) => {
+                  const Tag = c.url ? 'a' : 'div';
+                  const hi = s.highlightFirst && j === 0;
+                  return (
+                    <Tag href={c.url} class={`sx-card ${hi ? 'sx-card-hi' : ''} ${c.url ? 'sx-card-link' : ''}`} target={isExternal(c.url) ? '_blank' : undefined} rel={isExternal(c.url) ? 'noopener' : undefined}>
+                      {c.color !== 'none' && <span class={`sx-bar sx-bar-${c.color}`} aria-hidden="true" />}
+                      {c.eyebrow && <p class="sx-card-eyebrow">{c.eyebrow}</p>}
+                      <h3 class="sx-card-title sx-card-title-lg">{c.title}</h3>
+                      {c.text && <p class="sx-card-text">{c.text}</p>}
+                    </Tag>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        );
+
+      case 'people':
+        return (
+          <section class={`sx-sec ${alt ? 'sx-alt' : ''}`}>
+            <div class="container">
+              <h2 class="sx-h">{s.heading ?? 'The people behind it'}</h2>
+              {s.intro && <p class="sx-intro">{s.intro}</p>}
+              <ul class="sx-people">
+                {s.items.map(p => {
+                  const photo = p.photo || teamPhoto.get(p.name.trim().toLowerCase());
+                  const Tag = p.url ? 'a' : 'div';
+                  return (
+                    <li>
+                      <Tag href={p.url} class="sx-person" target={isExternal(p.url) ? '_blank' : undefined} rel={isExternal(p.url) ? 'noopener' : undefined}>
+                        {photo
+                          ? <img src={photo} alt="" class="sx-avatar" loading="lazy" />
+                          : <span class="sx-avatar sx-avatar-blank" aria-hidden="true">{initials(p.name)}</span>}
+                        <span class="sx-person-name">{p.name}</span>
+                        {p.role && <span class="sx-person-role">{p.role}</span>}
+                      </Tag>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </section>
+        );
+
+      case 'sessions': {
+        const { upcoming, past } = splitSessions(s);
+        return (
+          <>
+            {upcoming.length > 0 && (
+              <section class="sx-sec" id="upcoming">
+                <div class="container">
+                  <div class="sx-head">
+                    <h2 class="sx-h">{s.heading}</h2>
+                    {s.allUrl && <a class="sx-more" href={s.allUrl} target={isExternal(s.allUrl) ? '_blank' : undefined} rel="noopener">{s.allLabel ?? 'Full calendar'}</a>}
+                  </div>
+                  <ul class="sx-sessions">
+                    {upcoming.map(u => (
+                      <li class="sx-session">
+                        <span class="sx-date"><span class="sx-date-m">{fmtMon(u.date)}</span><span class="sx-date-d">{fmtDay(u.date)}</span></span>
+                        <span class="sx-session-main">
+                          <span class="sx-session-title">{u.title}</span>
+                          <span class="sx-session-meta">
+                            {[u.speaker, u.affiliation].filter(Boolean).join(', ')}
+                            {(u.speaker || u.affiliation) && ' / '}{fmtFull(u.date)}{u.time && `, ${u.time}`}
+                          </span>
+                        </span>
+                        {u.theme && <span class="sx-chip">{u.theme}</span>}
+                        {u.registerUrl
+                          ? <a class="btn btn-primary btn-arrow sx-session-btn" href={u.registerUrl} target="_blank" rel="noopener">Register</a>
+                          : <span class="sx-session-soon">Registration opens soon</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </section>
+            )}
+            {past.length > 0 && (
+              <section class="sx-sec sx-alt">
+                <div class="container">
+                  <div class="sx-head">
+                    <h2 class="sx-h">{s.pastHeading}</h2>
+                    {s.recordingsUrl && <a class="sx-more" href={s.recordingsUrl} target="_blank" rel="noopener">All recordings</a>}
+                  </div>
+                  <ul class="sx-videos">
+                    {past.map(p => {
+                      const yt = youTubeId(p.recordingUrl);
+                      const thumb = p.photo || (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : undefined);
+                      const Tag = p.recordingUrl ? 'a' : 'div';
+                      return (
+                        <li>
+                          <Tag href={p.recordingUrl} class="sx-video" target={p.recordingUrl ? '_blank' : undefined} rel={p.recordingUrl ? 'noopener' : undefined}>
+                            <span class="sx-thumb">
+                              {thumb && <img src={thumb} alt="" loading="lazy" />}
+                              {p.recordingUrl && (
+                                <svg class="sx-play" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" /><path d="M21 17l14 9-14 9z" /></svg>
+                              )}
+                            </span>
+                            <span class="sx-video-date">{fmtShort(p.date)}</span>
+                            <span class="sx-video-title">{p.title}</span>
+                            {p.speaker && <span class="sx-video-who">{[p.speaker, p.affiliation].filter(Boolean).join(', ')}</span>}
+                          </Tag>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </section>
+            )}
+          </>
+        );
+      }
+
+      case 'gallery':
+        return (
+          <section class="sx-sec">
+            <div class="container">
+              {s.heading && <h2 class="sx-h">{s.heading}</h2>}
+              <div class="sx-gallery">
+                {s.items.map(g => (
+                  <figure>
+                    <img src={g.src} alt={g.caption ?? ''} loading="lazy" />
+                    {g.caption && <figcaption>{g.caption}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+
+      case 'video': {
+        const yt = youTubeId(s.url);
+        return (
+          <section class="sx-sec">
+            <div class="container sx-narrow">
+              {s.heading && <h2 class="sx-h">{s.heading}</h2>}
+              {yt
+                ? <div class="sx-embed"><iframe src={`https://www.youtube-nocookie.com/embed/${yt}`} title={s.heading ?? 'Video'} loading="lazy" allowfullscreen /></div>
+                : <a href={s.url} target="_blank" rel="noopener">Watch the video</a>}
+              {s.caption && <p class="sx-caption">{s.caption}</p>}
+            </div>
+          </section>
+        );
+      }
+
+      case 'faq':
+        return (
+          <section class="sx-sec">
+            <div class="container sx-split">
+              <h2 class="sx-h">{s.heading}</h2>
+              <div class="sx-faq">
+                {s.items.map((q, j) => (
+                  <details open={j === 0}>
+                    <summary>{q.question}</summary>
+                    <div class="sx-prose" set:html={md(q.answer)} />
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+
+      case 'cta':
+        return (
+          <section class={`sx-cta sx-cta-${s.tone}`}>
+            <div class="container sx-cta-in">
+              <div>
+                <h2 class="sx-cta-h">{s.heading}</h2>
+                {s.text && <p class="sx-cta-text">{s.text}</p>}
+              </div>
+              <a href={s.buttonUrl} class="sx-cta-btn" target={isExternal(s.buttonUrl) ? '_blank' : undefined} rel={isExternal(s.buttonUrl) ? 'noopener' : undefined}>{s.buttonLabel}</a>
+            </div>
+          </section>
+        );
+
+      default:
+        return null;
+    }
+  })}
+</div>
+
+<style is:global>
+  .sx { --acc: var(--gold-deep); --acc-bg: var(--gold-light); }
+  .sx-teaching { --acc: #B84A0E; --acc-bg: var(--teaching-light); }
+  .sx-research { --acc: var(--research-text); --acc-bg: var(--research-light); }
+  .sx-innovation { --acc: #0B7C70; --acc-bg: var(--innovation-light); }
+  [data-theme='dark'] .sx-teaching { --acc: var(--teaching-text); }
+  [data-theme='dark'] .sx-innovation { --acc: var(--innovation-text); }
+
+  .sx-sec { padding: 72px 0; }
+  .sx-alt { background: var(--bg-elev); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .sx-h { font-size: var(--t-display-m); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .sx-h-sm { font-size: var(--t-h2); margin-bottom: 12px; }
+  .sx-intro { margin-top: 10px; max-width: 680px; color: var(--ink-mid); }
+  .sx-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .sx-more { font-weight: 600; color: var(--ink); }
+  .sx-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; align-items: start; }
+  .sx-narrow { max-width: 900px; }
+  @media (max-width: 860px) { .sx-split { grid-template-columns: 1fr; gap: 20px; } }
+
+  .sx-prose { color: var(--ink-mid); line-height: 1.7; }
+  .sx-prose p { margin-bottom: 14px; }
+  .sx-prose ul, .sx-prose ol { padding-left: 22px; margin-bottom: 14px; }
+  .sx-prose a { color: var(--ink); text-decoration: underline; }
+  .sx-prose strong { color: var(--ink); }
+
+  .sx-facts-sec { background: var(--bg-elev); border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .sx-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 24px; }
+  .sx-fact { padding: 16px 0; }
+  .sx-fact dt { font-size: 14px; color: var(--ink-mid); }
+  .sx-fact dd { margin: 2px 0 0; font-size: 22px; font-weight: 700; color: var(--ink); }
+
+  .sx-timeline { list-style: none; padding: 0; border-top: 1px solid var(--line-strong); }
+  .sx-timeline li { display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 16px 0; border-bottom: 1px solid var(--line-strong); }
+  .sx-tl-date { flex: 0 0 180px; font-weight: 700; color: var(--acc); }
+  .sx-tl-label { flex: 1 1 260px; color: var(--ink); }
+  .sx-tl-note { display: block; color: var(--ink-mid); font-size: 15px; }
+
+  .sx-grid { display: grid; gap: 16px; margin-top: 28px; }
+  .sx-grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .sx-grid-4 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .sx-grid-5 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .sx-card { display: block; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; color: var(--ink); text-decoration: none; }
+  .sx-alt .sx-card { background: var(--bg); }
+  .sx-card-link { transition: border-color .2s var(--ease-quick), transform .2s var(--ease-quick); }
+  .sx-card-link:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+  .sx-card-hi, .sx-alt .sx-card-hi { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .sx-card-hi .sx-card-eyebrow { color: var(--gold); }
+  .sx-card-hi .sx-card-text { color: var(--bg-soft); opacity: .85; }
+  .sx-card-eyebrow { font-size: 15px; font-weight: 600; color: var(--acc); }
+  .sx-card-title { color: inherit; font-size: 20px; line-height: 1.3; font-weight: 700; margin-top: 6px; }
+  .sx-card-title-lg { font-size: 22px; }
+  .sx-card-text { margin-top: 8px; font-size: 15px; line-height: 1.55; color: var(--ink-mid); }
+  .sx-bar { display: block; width: 36px; height: 4px; border-radius: 2px; margin-bottom: 14px; }
+  .sx-bar-gold { background: var(--gold); } .sx-bar-teaching { background: var(--teaching); }
+  .sx-bar-research { background: var(--research-text); } .sx-bar-innovation { background: var(--innovation); }
+  .sx-bar-ink { background: var(--ink); }
+
+  .sx-people { list-style: none; padding: 0; margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 28px 20px; }
+  .sx-person { display: flex; flex-direction: column; gap: 2px; color: var(--ink); text-decoration: none; }
+  .sx-avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; background: var(--bg-soft); }
+  .sx-avatar-blank { display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; color: var(--ink-mid); }
+  .sx-person-name { font-weight: 700; }
+  .sx-person-role { font-size: 15px; color: var(--ink-mid); }
+
+  .sx-sessions { list-style: none; padding: 0; margin-top: 24px; border-top: 1px solid var(--line-strong); }
+  .sx-session { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding: 20px 0; border-bottom: 1px solid var(--line-strong); }
+  .sx-date { flex: 0 0 84px; text-align: center; background: var(--bg-elev); border: 1px solid var(--line-strong); border-radius: 10px; padding: 6px 0; }
+  .sx-date-m { display: block; font-size: 14px; font-weight: 600; color: var(--acc); }
+  .sx-date-d { display: block; font-size: 30px; font-weight: 700; line-height: 1.1; color: var(--ink); }
+  .sx-session-main { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; }
+  .sx-session-title { font-size: 20px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .sx-session-meta { color: var(--ink-mid); font-size: 15px; margin-top: 2px; }
+  .sx-chip { font-size: 14px; padding: 4px 12px; border-radius: 999px; background: var(--acc-bg); color: var(--ink); }
+  .sx-session-soon { font-size: 15px; color: var(--ink-mid); }
+
+  .sx-videos { list-style: none; padding: 0; margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 28px 24px; }
+  .sx-video { display: flex; flex-direction: column; color: var(--ink); text-decoration: none; }
+  .sx-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--research); display: flex; align-items: center; justify-content: center; }
+  .sx-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .sx-play { position: relative; width: 52px; height: 52px; }
+  .sx-play circle { fill: #fff; } .sx-play path { fill: var(--research); }
+  .sx-video:hover .sx-play circle { fill: var(--gold); }
+  .sx-video-date { margin-top: 12px; font-size: 14px; color: var(--ink-mid); }
+  .sx-video-title { font-weight: 700; line-height: 1.35; margin-top: 2px; }
+  .sx-video-who { font-size: 15px; color: var(--ink-mid); }
+
+  .sx-gallery { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .sx-gallery figure { margin: 0; }
+  .sx-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block; }
+  .sx-gallery figcaption, .sx-caption { margin-top: 8px; font-size: 15px; color: var(--ink-mid); }
+  .sx-embed { margin-top: 24px; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+  .sx-embed iframe { width: 100%; height: 100%; border: 0; }
+
+  .sx-faq { border-top: 1px solid var(--line-strong); }
+  .sx-faq details { border-bottom: 1px solid var(--line-strong); padding: 16px 0; }
+  .sx-faq summary { font-weight: 700; cursor: pointer; color: var(--ink); }
+  .sx-faq .sx-prose { margin-top: 8px; }
+
+  .sx-cta { padding: 56px 0; }
+  .sx-cta-in { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+  .sx-cta-h { color: inherit; font-size: var(--t-display-m); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; max-width: 760px; }
+  .sx-cta-text { margin-top: 8px; max-width: 640px; color: inherit; opacity: .85; }
+  .sx-cta-btn { display: inline-block; font-weight: 600; padding: 14px 28px; border-radius: 999px; text-decoration: none; }
+  .sx-cta-ink { background: #141414; color: #FAFAFA; } .sx-cta-ink .sx-cta-btn { background: var(--gold); color: #141414; }
+  .sx-cta-gold { background: var(--gold); color: #141414; } .sx-cta-gold .sx-cta-btn { background: #141414; color: #FAFAFA; }
+  .sx-cta-teaching { background: var(--teaching); color: #141414; } .sx-cta-teaching .sx-cta-btn { background: #141414; color: #FAFAFA; }
+  .sx-cta-research { background: var(--research); color: #FAFAFA; } .sx-cta-research .sx-cta-btn { background: var(--gold); color: #141414; }
+  .sx-cta-innovation { background: var(--innovation); color: #141414; } .sx-cta-innovation .sx-cta-btn { background: #141414; color: #FAFAFA; }
+</style>

@@ -58,7 +58,7 @@ const stamp = new Date().toLocaleDateString('en-US', { month: 'short', year: 'nu
             <div class="now-meta">
               <span class={`now-dot d-${it.division}`} aria-hidden="true"></span>
               <span class="now-stamp-row mono">
-                {fmtMo(it.date)} <span class="now-sep">·</span> {it.division}
+                {fmtMo(it.date)} <span class="now-sep">/</span> {it.division}
                 {idx === 0 && <span class="now-fresh mono">Fresh</span>}
               </span>
             </div>
@@ -97,8 +97,7 @@ const stamp = new Date().toLocaleDateString('en-US', { month: 'short', year: 'nu
   }
   .now-label {
     font-size: var(--t-mono-sm);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
   }
   .now-stamp {
@@ -146,8 +145,7 @@ const stamp = new Date().toLocaleDateString('en-US', { month: 'short', year: 'nu
 
   .now-stamp-row {
     font-size: var(--t-mono-sm);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
   }
   .now-sep { opacity: 0.6; }
@@ -174,8 +172,7 @@ const stamp = new Date().toLocaleDateString('en-US', { month: 'short', year: 'nu
     background: var(--gold);
     color: var(--ink);
     font-size: var(--t-mono-xs);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     border-radius: 3px;
     font-weight: 700;
   }
@@ -188,8 +185,7 @@ const stamp = new Date().toLocaleDateString('en-US', { month: 'short', year: 'nu
     display: inline-block;
     margin-top: 24px;
     font-size: var(--t-mono-sm);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink);
     text-decoration: underline;
     text-underline-offset: 4px;

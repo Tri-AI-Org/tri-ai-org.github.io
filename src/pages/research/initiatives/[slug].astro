@@ -35,7 +35,7 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
       <div class="container">
         <p class="prog-hd-bread">
           <a href="/research">Research</a>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true">/</span>
           <span class="prog-hd-div">{d.division}</span>
         </p>
         <h1 class="prog-hd-title">{d.title}</h1>
@@ -185,8 +185,7 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
     gap: 8px;
     font-family: var(--font-mono);
     font-size: var(--t-mono);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
     margin-bottom: 18px;
   }
@@ -274,8 +273,7 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
   }
   .prog-fact dt {
     font-size: var(--t-mono-sm);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
     margin-bottom: 6px;
   }
