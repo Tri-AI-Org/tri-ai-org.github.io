@@ -19,6 +19,8 @@ export async function getStaticPaths() {
 const { programme } = Astro.props;
 const { Content, headings } = await render(programme);
 const d = programme.data;
+const lumaUrl = d.lumaCalendar ? `https://luma.com/calendar/${d.lumaCalendar}` : undefined;
+const lumaEmbed = d.lumaCalendar ? `https://luma.com/embed/calendar/${d.lumaCalendar}/events` : undefined;
 
 // For cohort-kind programmes, pull the cohort record so the page can show
 // a collection-driven timeline. Single source of truth: the cohorts
@@ -55,10 +57,13 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
         <h1 class="prog-hd-title">{d.title}</h1>
         <p class="prog-hd-tag">{d.tagline}</p>
 
-        {(d.applyUrl || d.websiteUrl || d.githubUrl || d.kind === 'cohort') && (
+        {(d.applyUrl || lumaUrl || d.websiteUrl || d.githubUrl || d.kind === 'cohort') && (
           <div class="prog-hd-actions">
             {d.applyUrl && (
               <a href={d.applyUrl} class="btn btn-primary btn-arrow">Apply</a>
+            )}
+            {lumaUrl && (
+              <a href={lumaUrl} target="_blank" rel="noopener" class={`btn ${d.applyUrl ? 'btn-ghost' : 'btn-primary'} btn-arrow`}>Register on Luma</a>
             )}
             {d.kind === 'cohort' && (
               <a href={`/programmes/${programme.id}/cohorts`} class="btn btn-ghost btn-arrow">Cohorts</a>
@@ -140,6 +145,29 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
       </section>
     )}
 
+    {/* Luma calendar: upcoming sessions are managed on Luma, so the page
+        embeds the calendar instead of hand-maintaining dates in markdown. */}
+    {lumaEmbed && (
+      <section class="section luma-sec" aria-labelledby="luma-h">
+        <div class="container">
+          <div class="luma-head">
+            <p class="mono luma-eyebrow" id="luma-h">Upcoming sessions</p>
+            <a href={lumaUrl} target="_blank" rel="noopener" class="luma-all mono">
+              Full calendar on Luma <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <div class="luma-frame">
+            <iframe
+              src={lumaEmbed}
+              title={`${d.title} sessions on Luma`}
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    )}
+
     <!-- Body content with sticky TOC sidebar -->
     <section class="section prog-body-sec">
       <div class="container prog-body-grid">
@@ -175,6 +203,34 @@ facts.push({ label: 'Status', value: d.status, capitalize: true });
 </Base>
 
 <style is:global>
+  /* Luma calendar embed */
+  .luma-sec { padding-bottom: 0; }
+  .luma-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .luma-eyebrow { color: var(--ink); }
+  .luma-all { color: var(--ink-mid); text-decoration: none; }
+  .luma-all:hover { color: var(--ink); }
+  .luma-frame {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--bg-elev);
+  }
+  .luma-frame iframe {
+    display: block;
+    width: 100%;
+    height: 560px;
+    border: 0;
+  }
+  @media (max-width: 640px) {
+    .luma-frame iframe { height: 640px; }
+  }
+
   .prog-prose {
     font-size: 16px;
     line-height: 1.7;

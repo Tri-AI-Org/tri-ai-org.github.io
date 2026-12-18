@@ -58,6 +58,9 @@ const programmes = defineCollection({
     applyUrl: z.string().optional(),       // url, mailto:, or internal /apply path
     githubUrl: z.string().url().optional(),
     websiteUrl: z.string().url().optional(),
+    // Luma calendar ID (e.g. "cal-XH40mIejswsUOLU"). When set, the detail page
+    // embeds the calendar's upcoming sessions and links to it for registration.
+    lumaCalendar: z.string().regex(/^cal-[A-Za-z0-9]+$/).optional(),
     order: z.number().default(0),
   }),
 });
