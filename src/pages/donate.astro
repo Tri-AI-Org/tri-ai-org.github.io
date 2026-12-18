@@ -18,6 +18,8 @@ import Newsletter from '../components/Newsletter.astro';
 // giving that much deserves it.
 const PAYSTACK_LINK = 'https://paystack.shop/pay/triai';
 const CAP_NAIRA = 2_000_000;
+// Smallest amount we pass to Paystack. Matches the custom input's min.
+const MIN_NAIRA = 100;
 const PARTNERSHIPS_EMAIL = 'partnerships@tri-ai.org';
 
 // Suggested tiers. Each rises ~5x. The largest is well below the cap
@@ -63,7 +65,7 @@ const ngn = (n: number) => '₦' + n.toLocaleString('en-NG');
           <span class="mono-faint">Custom amount (Naira)</span>
           <input
             type="number"
-            min="100"
+            min={MIN_NAIRA}
             max={CAP_NAIRA}
             step="100"
             placeholder="e.g. 50000"
@@ -82,6 +84,8 @@ const ngn = (n: number) => '₦' + n.toLocaleString('en-NG');
           >
             Donate via Paystack
           </a>
+
+          <p class="donate-min" data-min-notice hidden>The minimum donation is {ngn(MIN_NAIRA)}.</p>
 
           {/* Large-donation notice — hidden by default. The script
               reveals this when the donor enters above the cap and
@@ -132,17 +136,30 @@ const ngn = (n: number) => '₦' + n.toLocaleString('en-NG');
   <Newsletter />
 </Base>
 
-<script is:inline define:vars={{ CAP_NAIRA }}>
+<script is:inline define:vars={{ CAP_NAIRA, MIN_NAIRA }}>
   (function () {
     var tiers = document.querySelectorAll('[data-tier]');
     var custom = document.getElementById('custom-amt');
     var cta = document.querySelector('[data-pay-cta]');
     var capNotice = document.querySelector('[data-cap-notice]');
+    var minNotice = document.querySelector('[data-min-notice]');
     var selected = null;
 
     function setCtaState(amountNaira) {
       if (!cta) return;
       var base = cta.getAttribute('data-base-url');
+
+      // Below the minimum: Paystack rejects tiny amounts at checkout, so
+      // stop here with a clear message instead of sending the donor on.
+      if (amountNaira && amountNaira < MIN_NAIRA) {
+        cta.classList.add('is-disabled');
+        cta.setAttribute('aria-disabled', 'true');
+        cta.removeAttribute('href');
+        if (capNotice) capNotice.hidden = true;
+        if (minNotice) minNotice.hidden = false;
+        return;
+      }
+      if (minNotice) minNotice.hidden = true;
 
       if (amountNaira && amountNaira > CAP_NAIRA) {
         // Above the cap: disable the button and reveal the email notice.
@@ -307,6 +324,8 @@ const ngn = (n: number) => '₦' + n.toLocaleString('en-NG');
     border-radius: 4px;
   }
   .donate-cap[hidden] { display: none; }
+  .donate-min { margin-top: 10px; font-size: 13px; color: var(--ink-mid); }
+  .donate-min[hidden] { display: none; }
   .donate-cap-h {
     font-size: 14.5px;
     font-weight: 700;

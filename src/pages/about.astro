@@ -12,11 +12,11 @@ const leadership = team.filter(t => t.data.group === 'leadership');
 const partners = (await getCollection('partners')).sort((a, b) => a.data.order - b.data.order);
 
 const values = [
-  { title: 'Excellence', body: 'We hold our teaching, research, and products to a high standard, and keep raising it.' },
-  { title: 'Leadership', body: 'We equip people to lead, and we lead by example in building AI for Africa.' },
-  { title: 'Empathy', body: 'We start from the needs of the learners and communities we serve.' },
-  { title: 'Collaboration', body: 'We partner with organisations and individuals to amplify impact.' },
-  { title: 'Transparency', body: 'We share our work, our data, and our decisions openly.' },
+  { title: 'Excellence', body: 'High standards in teaching, research, and everything we build.' },
+  { title: 'Leadership', body: 'Equipping people to lead, and leading by example in AI for Africa.' },
+  { title: 'Empathy', body: 'Starting from the needs of the learners and communities we serve.' },
+  { title: 'Collaboration', body: 'Partnering with organisations and individuals to amplify impact.' },
+  { title: 'Transparency', body: 'Openness in our work, our data, and our decisions.' },
 ];
 ---
 
