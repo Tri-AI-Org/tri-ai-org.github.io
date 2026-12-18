@@ -9,8 +9,8 @@ import Newsletter from '../components/Newsletter.astro';
 // is just a hyperlink with the amount appended as a query parameter,
 // which the Paystack page reads and pre-fills.
 //
-// Reference for the query format: amount is in kobo (₦1 = 100 kobo).
-// So ₦5,000 → ?amount=500000 and ₦2,000,000 → ?amount=200000000.
+// Paystack payment pages read ?amount= in Naira (major units), not kobo:
+// ₦5,000 → ?amount=5000 pre-fills "NGN 5,000" on the Paystack page.
 // The donor can still adjust the amount on Paystack's page itself.
 //
 // Anti-money-laundering policy: per-transaction cap below. Donations
@@ -156,16 +156,16 @@ const ngn = (n: number) => '₦' + n.toLocaleString('en-NG');
         return;
       }
 
-      // Within range. Restore href; pre-fill amount via ?amount= in kobo
-      // (Paystack's smallest unit — 100 kobo per Naira).
+      // Within range. Restore href; pre-fill amount via ?amount= in Naira
+      // (payment pages take major units, unlike the Paystack API).
       cta.classList.remove('is-disabled');
       cta.removeAttribute('aria-disabled');
       if (capNotice) capNotice.hidden = true;
 
       if (amountNaira && amountNaira > 0) {
-        var kobo = Math.round(amountNaira);
+        var naira = Math.round(amountNaira);
         var separator = base.indexOf('?') === -1 ? '?' : '&';
-        cta.setAttribute('href', base + separator + 'amount=' + kobo);
+        cta.setAttribute('href', base + separator + 'amount=' + naira);
       } else {
         cta.setAttribute('href', base);
       }
