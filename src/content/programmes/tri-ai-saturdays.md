@@ -105,5 +105,5 @@ The community particularly welcomes applicants from groups under-represented in 
 TRI AI Saturdays sits alongside other TRI AI initiatives:
 
 * **[Watch parties](/programmes/watch-parties/)** for live group viewing of seminal AI lectures and talks
-* **[Expert colloquium](/programmes/expert-colloquium/)** featuring researchers and practitioners working in the field
+* **[Colloquium Series](/programmes/expert-colloquium/)** featuring researchers and practitioners working in the field
 * **[Sauti Project](/research/initiatives/sauti-project/)** and **[ChowNet](/research/initiatives/chownet/)** research initiatives

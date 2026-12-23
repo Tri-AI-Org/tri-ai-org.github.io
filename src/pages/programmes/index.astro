@@ -30,7 +30,7 @@ const sectionRoster = [
   { id: 'cohorts',       label: 'Cohorts',           hasContent: cohorts.length > 0 },
   { id: 'courses',       label: 'Courses',           hasContent: courses.length > 0 },
   { id: 'watch-parties', label: 'Watch parties',     hasContent: watchParties.length > 0 },
-  { id: 'colloquium',    label: 'Expert colloquium', hasContent: colloquia.length > 0 },
+  { id: 'colloquium',    label: 'Colloquium Series', hasContent: colloquia.length > 0 },
 ];
 
 // Format helper: pad single-digit section numbers to two digits.
@@ -48,7 +48,7 @@ const numberFor = (id: string) =>
 
 <Base
   title="Programmes - TRI AI Teaching"
-  description="TRI AI Teaching runs cohort programmes, partner-delivered courses, watch parties, and an expert colloquium series. Everything we run is free to join."
+  description="TRI AI Teaching runs cohort programmes, partner-delivered courses, watch parties, and the Colloquium Series. Everything we run is free to join."
 >
   <section class="hero-pg">
     <div class="container">
@@ -208,7 +208,7 @@ const numberFor = (id: string) =>
         <div data-reveal>
           <SectionHeader
             num={numberFor("colloquium")}
-            eyebrow="Expert colloquium"
+            eyebrow="Colloquium Series"
             title="An invited speaker series."
             description="Practising AI researchers and engineers presenting their work to the TRI AI community."
           />

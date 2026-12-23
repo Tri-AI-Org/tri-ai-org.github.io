@@ -1,10 +1,10 @@
 ---
-title: Expert Colloquium
+title: Colloquium Series
 division: teaching
 kind: colloquium
 tagline: An invited speaker series featuring practising AI researchers,
   engineers, and ethicists.
-description: The TRI AI Expert Colloquium is a recurring talk series where
+description: The TRI AI Colloquium Series is a recurring set of talks where
   leading practitioners present their work and take questions from the
   community. Speakers come from academic labs, industry research teams, and the
   broader African AI ecosystem.
