@@ -47,6 +47,12 @@
   to = "/research/initiatives/chownet"
   status = 301
 
+# The cohort archive is now part of the TRI AI Saturdays page
+[[redirects]]
+  from = "/programmes/tri-ai-saturdays/cohorts"
+  to = "/programmes/tri-ai-saturdays/#cohorts"
+  status = 301
+
 # Netlify Identity → git-gateway for Decap auth
 [[headers]]
   for = "/admin/*"

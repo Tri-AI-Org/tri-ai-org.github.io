@@ -11,47 +11,56 @@ summary: The inaugural cohort. AI Saturdays Lagos began as a community study
   Nervana Neon - and published their findings as articles.
 duration: Community-led
 format: In-person, Lagos
+sections:
+- type: cards
+  heading: Group projects
+  intro: Each group explored one deep learning framework and wrote up what it learned.
+  items:
+  - eyebrow: 'Lead: George Igwegbe'
+    title: PyTorch
+    text: 'Members: Ezerioha Somtochukwu, Ayodeji Oluwajoba, Chidi, Seun Lawal, Victor O.'
+    links:
+    - label: Article
+      url: https://medium.com/fbdevclagos/ai6-the-torch-panther-38a778ae8962
+  - eyebrow: 'Lead: Todun'
+    title: TensorFlow
+    text: 'Members: Ejiro Onose, Tella Babatunde, Ibrahim Gbadegeshin, Juwe C. Raphael, Tunde Osborne.'
+    links:
+    - label: GitHub
+      url: https://github.com/todun/deep-frameworks-explore/tree/master/tensorflow
+    - label: Article
+      url: https://medium.com/ai-saturdays/aisaturdaylagos-may-the-tensor-flow-with-you-5cdcaad1ddc3
+  - eyebrow: 'Lead: Simon Ubi'
+    title: Theano
+    text: 'Members: Tayo Jabar, Eseme Omole, Lawrence Francis, Kenechi Dukor, Udeme Udofia, Segun Adeleye, Olamiposi Olorunsola, Omoloye Adesina.'
+    links:
+    - label: Article
+      url: https://medium.com/ai-saturdays/aisaturdaylagos-ancestral-intelligence-ai-with-granny-theano-fc70ea2e6a7c
+  - eyebrow: 'Lead: Olalekan Olapeju'
+    title: Keras
+    text: 'Members: Aderinto Sadiq, Olusegun Komolafe.'
+    links:
+    - label: Article
+      url: https://medium.com/ai-saturdays/aisaturdaylagos-karessing-deep-learning-with-keras-1e9b96d2d013
+  - eyebrow: 'Lead: Stanley Obumneme Dukor'
+    title: Nervana Neon
+    text: 'Members: Orevaoghene Ahia, Ejike Richard, Adetola Adetunji, Osho Olumuyiwa, Ahmed Olanrewaju, Moses Ayomide.'
+    links:
+    - label: Article
+      url: https://medium.com/ai-saturdays/aisaturdaylagos-nervana-neon-the-fastest-framework-alive-77e69385ed78
+- type: cards
+  heading: Class recaps
+  items:
+  - eyebrow: Medium
+    title: Week 2 recap
+    text: By Tejumade Afonja and Femi Azeez
+    url: https://medium.com/ai-saturdays/aisaturdaylagos-recap-on-week-2-8bf253802796
+  - eyebrow: Medium
+    title: Week 3 recap
+    text: By Tejumade Afonja and Femi Azeez
+    url: https://medium.com/ai-saturdays/aisaturdaylagos-recap-on-week-3-b463396f2140
 ---
-
 The inaugural cohort of AI Saturdays Lagos was a community study group focused on the deep learning frameworks of the era. Students were grouped into five teams, each tasked with exploring a major framework and writing an article on what they learned.
-
-## Group projects
-
-### Group PyTorch
-**Lead:** George Igwegbe.
-**Members:** Ezerioha Somtochukwu, Ayodeji Oluwajoba, Chidi, Seun Lawal, Victor O.
-
-[Article: The Torch Panther](https://medium.com/fbdevclagos/ai6-the-torch-panther-38a778ae8962)
-
-### Group TensorFlow
-**Lead:** Todun.
-**Members:** Ejiro Onose, Tella Babatunde, Ibrahim Gbadegeshin, Juwe C. Raphael, Tunde Osborne.
-
-[GitHub repository](https://github.com/todun/deep-frameworks-explore/tree/master/tensorflow) ·
-[Article: May the Tensor Flow with you](https://medium.com/ai-saturdays/aisaturdaylagos-may-the-tensor-flow-with-you-5cdcaad1ddc3)
-
-### Group Theano
-**Lead:** Simon Ubi.
-**Members:** Tayo Jabar, Eseme Omole, Lawrence Francis, Kenechi Dukor, Udeme Udofia, Segun Adeleye, Olamiposi Olorunsola, Omoloye Adesina.
-
-[Article: Ancestral Intelligence (AI) with Granny Theano](https://medium.com/ai-saturdays/aisaturdaylagos-ancestral-intelligence-ai-with-granny-theano-fc70ea2e6a7c)
-
-### Group Keras
-**Lead:** Olalekan Olapeju.
-**Members:** Aderinto Sadiq, Olusegun Komolafe.
-
-[Article: "Karessing" Deep Learning with Keras](https://medium.com/ai-saturdays/aisaturdaylagos-karessing-deep-learning-with-keras-1e9b96d2d013)
-
-### Group Nervana Neon
-**Lead:** Stanley Obumneme Dukor.
-**Members:** Orevaoghene Ahia, Ejike Richard, Adetola Adetunji, Osho Olumuyiwa, Ahmed Olanrewaju, Moses Ayomide.
-
-[Article: Nervana Neon, the fastest framework alive](https://medium.com/ai-saturdays/aisaturdaylagos-nervana-neon-the-fastest-framework-alive-77e69385ed78)
-
-## Class recaps
-
-- [Cohort 1, Week 2 Recap](https://medium.com/ai-saturdays/aisaturdaylagos-recap-on-week-2-8bf253802796) by Tejumade Afonja and Femi Azeez
-- [Cohort 1, Week 3 Recap](https://medium.com/ai-saturdays/aisaturdaylagos-recap-on-week-3-b463396f2140) by Tejumade Afonja and Femi Azeez
 
 ## Why this cohort matters
 

@@ -30,9 +30,9 @@ const related = all
     <!-- Breadcrumb -->
     <nav class="pub-bread container" aria-label="Breadcrumb">
       <a href="/research">Research</a>
-      <span aria-hidden="true">·</span>
+      <span aria-hidden="true">/</span>
       <a href="/research/publications">Publications</a>
-      <span aria-hidden="true">·</span>
+      <span aria-hidden="true">/</span>
       <span class={`tag tag-${d.division}`}>{d.division}</span>
     </nav>
 
@@ -202,8 +202,7 @@ const related = all
     padding-bottom: 8px;
     font-family: var(--font-mono);
     font-size: var(--t-mono);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
   }
   .pub-bread a { color: var(--ink-mid); }
@@ -227,8 +226,7 @@ const related = all
   }
   .pub-attribution {
     font-size: var(--t-mono);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     margin-bottom: 32px;
     line-height: 1.5;
   }

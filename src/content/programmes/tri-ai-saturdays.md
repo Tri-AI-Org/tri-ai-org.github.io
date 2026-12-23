@@ -22,6 +22,60 @@ applyUrl: https://tri-ai.org/programmes/tri-ai-saturdays/cohorts/10/
 githubUrl: https://github.com/AISaturdaysLagos
 websiteUrl: https://www.aisaturdayslagos.com/
 order: 1
+sections:
+  - type: facts
+    items:
+      - label: Founded
+        value: Lagos, 2018
+      - label: Each cohort
+        value: 16 weeks
+      - label: Format
+        value: Flipped classroom, Saturdays
+      - label: Cost to learners
+        value: Free
+  - type: modules
+    heading: What participants do
+    items:
+      - label: Every week
+        title: Work through a curated curriculum
+        text: Recorded lectures during the week, at a structured pace.
+      - label: Every Saturday
+        title: Meet the community
+        text: Live discussion, Q&A and accountability, in person or online.
+      - label: Throughout
+        title: Learn with mentors
+        text: Mentors from industry and research, many of them programme alumni.
+      - label: At the end
+        title: Ship a capstone
+        text: Build a team project, present it publicly and publish the write-up.
+  - type: cards
+    heading: What has come out of it
+    items:
+      - eyebrow: Dataset
+        title: ChowNet
+        text: A Nigerian food image dataset released on Zenodo under CC-BY 4.0.
+        url: /research/initiatives/chownet/
+        color: research
+      - eyebrow: Speech corpus
+        title: SautiDB-Naija
+        text: A Nigerian accent speech corpus and accent classifier, published in 2021.
+        url: /research/initiatives/sauti-project/
+        color: research
+      - eyebrow: Grants
+        title: IndabaX-AI4D 2020
+        text: Two AI6 Lagos projects selected from 109 submissions across Africa.
+        color: gold
+      - eyebrow: Capstones
+        title: Dozens of team projects
+        text: From cholera risk mapping to tokenisers for African languages.
+        url: /programmes/tri-ai-saturdays/#cohorts
+        color: teaching
+  - type: cta
+    heading: Cohort 11 is next.
+    text: Applications are announced first in The Encoder, our monthly newsletter.
+    buttonLabel: Get the newsletter
+    buttonUrl: '#newsletter'
+    tone: teaching
 ---
 ## Our story
 
@@ -30,16 +84,6 @@ AI Saturdays Lagos began in 2018 as a small community study group of enthusiasts
 Nearly a decade later, the programme has grown into a continent-spanning network of alumni working at AI labs, research groups, and product teams. Several alumni return as mentors and instructors for subsequent cohorts. The programme is now run under the **TRI AI** umbrella alongside research initiatives like the Sauti Project and ChowNet.
 
 ![A TRI AI Saturdays classroom session, with learners working through curriculum together](https://res.cloudinary.com/kenechi-dukor/image/upload/v1779462564/TRI%20AI/Frame_29_xceyvh.png)
-
-## What participants do
-
-* Work through curated AI and ML curricula at a structured pace, typically over **16 weeks**
-* Meet weekly, in-person or online, for discussion, doubt-clearing, and project work
-* Pair with mentors drawn from industry and research, including programme alumni
-* Build a **capstone project** in teams, presented publicly at cohort end
-* Publish project writeups on Medium, GitHub, or YouTube as part of the open community record
-
-Recent cohorts have used a **flipped-classroom model**, where participants watch curated pre-recorded lectures during the week and meet every Saturday for live community discussion, Q&A, and accountability.
 
 ## Curriculum
 
@@ -56,21 +100,10 @@ The programme is open to learners across Nigeria and the wider African continent
 
 The community particularly welcomes applicants from groups under-represented in AI.
 
-## Outcomes
-
-Past cohorts have produced concrete, public outputs that go well beyond a certificate of completion:
-
-* **[ChowNet](/research/initiatives/chownet/)**, a Nigerian food image dataset released on Zenodo under CC-BY 4.0, with contributions from across the community
-* **[SautiDB-Naija](/research/publications#sautidb-naija)**, a Nigerian accent speech corpus and accent classification system published on arXiv in 2021
-* **Two AI6 Lagos projects** selected for the [2020 IndabaX-AI4D Innovation Grants](/news#indabax-ai4d) from 109 submissions across Africa
-* **Dozens of capstone projects** from recent cohorts spanning telecom churn prediction, cholera risk mapping, real-estate prediction, food price forecasting, and recommendation systems
-
-Alumni have gone on to PhD programmes, research roles, and engineering positions at AI labs and product teams in Africa and globally. Many return as mentors for subsequent cohorts.
-
 ## Sister programmes
 
 TRI AI Saturdays sits alongside other TRI AI initiatives:
 
 * **[Watch parties](/programmes/watch-parties/)** for live group viewing of seminal AI lectures and talks
-* **[Expert colloquium](/programmes/expert-colloquium/)** featuring researchers and practitioners working in the field
+* **[Colloquium Series](/programmes/expert-colloquium/)** featuring researchers and practitioners working in the field
 * **[Sauti Project](/research/initiatives/sauti-project/)** and **[ChowNet](/research/initiatives/chownet/)** research initiatives

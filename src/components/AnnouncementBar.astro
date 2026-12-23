@@ -49,14 +49,13 @@ const division = target?.data.division ?? 'teaching';
       <span class={`anb-stripe anb-stripe-${division}`} aria-hidden="true"></span>
 
       <p class="anb-eyebrow mono">
-        <span class={`anb-dot anb-dot-${division}`} aria-hidden="true"></span>
         Now open
       </p>
 
       <p class="anb-message">
         <strong class="anb-strong">{target.data.title}</strong>
-        {target.data.cohortInfo && <span class="anb-detail"> · {target.data.cohortInfo}</span>}
-        {target.data.partner && <span class="anb-detail"> · with {target.data.partner}</span>}
+        {target.data.cohortInfo && <span class="anb-detail">. {target.data.cohortInfo}</span>}
+        {target.data.partner && <span class="anb-detail">, with {target.data.partner}</span>}
       </p>
 
       <a
@@ -137,8 +136,7 @@ const division = target?.data.division ?? 'teaching';
     align-items: center;
     gap: 8px;
     font-size: var(--t-mono);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink);
     flex-shrink: 0;
     font-weight: 700;
@@ -178,8 +176,7 @@ const division = target?.data.division ?? 'teaching';
     flex-shrink: 0;
     font-family: var(--font-mono);
     font-size: var(--t-mono);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     font-weight: 700;
     color: var(--ink);
     text-decoration: none;

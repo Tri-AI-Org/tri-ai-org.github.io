@@ -54,7 +54,7 @@ if (!itemsProp) {
       return {
         href: `/programmes/${p.id}`,
         title: p.data.title,
-        meta: p.data.location ? `${k} · ${p.data.location}` : k,
+        meta: p.data.location ? `${k}, ${p.data.location}` : k,
       };
     });
   } else if (division === 'research') {
@@ -74,7 +74,7 @@ if (!itemsProp) {
       ...pubs.map(p => ({
         href: `/research/publications/${p.id}`,
         title: p.data.title,
-        meta: `${p.data.date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })} · ${p.data.venue || 'Publication'}`,
+        meta: `${p.data.date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}, ${p.data.venue || 'Publication'}`,
       })),
     ];
   }
@@ -169,7 +169,7 @@ if (!itemsProp) {
   }
   .dp-num {
     font-size: var(--t-mono);
-    letter-spacing: 0.22em;
+    letter-spacing: 0;
     margin-bottom: 28px;
   }
   .dp-num-teaching { color: var(--teaching); }
@@ -178,8 +178,7 @@ if (!itemsProp) {
 
   .dp-eyebrow {
     font-size: var(--t-mono);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     margin-bottom: 18px;
   }
   .dp-eyebrow-teaching { color: var(--teaching); }
@@ -220,8 +219,7 @@ if (!itemsProp) {
     gap: 8px;
     font-family: var(--font-mono);
     font-size: var(--t-mono);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink);
     text-decoration: none;
     padding-bottom: 4px;
@@ -273,8 +271,7 @@ if (!itemsProp) {
   .dp-feat-cap {
     padding: 14px 18px 16px;
     font-size: var(--t-mono-sm);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-mid);
     border-top: 1px solid var(--line);
   }
@@ -305,8 +302,7 @@ if (!itemsProp) {
   .dp-content { min-width: 0; }
   .dp-meta {
     font-size: var(--t-mono-sm);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
     margin-bottom: 4px;
   }

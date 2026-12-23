@@ -97,7 +97,7 @@ collections:
           - { label: 'Cohort programme (multi-week)', value: cohort }
           - { label: 'Course (partner-delivered)', value: course }
           - { label: 'Watch party (group viewings)', value: watch-party }
-          - { label: 'Expert colloquium (talk series)', value: colloquium }
+          - { label: 'Colloquium Series (talk series)', value: colloquium }
           - { label: 'Research initiative', value: research-init }
           - { label: 'Innovation lab', value: lab }
         default: cohort
@@ -117,7 +117,181 @@ collections:
       - { label: Apply URL, name: applyUrl, widget: string, required: false }
       - { label: GitHub URL, name: githubUrl, widget: string, required: false }
       - { label: Website URL, name: websiteUrl, widget: string, required: false }
+      - { label: Luma calendar ID, name: lumaCalendar, widget: string, required: false, pattern: ['^cal-[A-Za-z0-9]+$', 'Must look like cal-XXXXXXXX (from the Luma calendar URL)'], hint: 'e.g. cal-XH40mIejswsUOLU. Shows upcoming sessions from Luma on the page and adds a Register button.' }
       - { label: Order, name: order, widget: number, default: 0, value_type: int }
+      - &sections_field
+        label: Page sections
+        name: sections
+        widget: list
+        required: false
+        collapsed: true
+        minimize_collapsed: true
+        hint: 'Build the page from sections. Add, reorder and fill them; the site lays them out in the house style. Leave empty to keep the plain page.'
+        types:
+          - label: Text
+            name: text
+            widget: object
+            summary: '{{fields.heading}}'
+            fields:
+              - { label: Heading, name: heading, widget: string, required: false }
+              - { label: Text, name: body, widget: markdown }
+          - label: Key facts
+            name: facts
+            widget: object
+            summary: 'Key facts'
+            fields:
+              - { label: Heading, name: heading, widget: string, required: false }
+              - label: Facts
+                name: items
+                widget: list
+                summary: '{{fields.label}}: {{fields.value}}'
+                fields:
+                  - { label: Label, name: label, widget: string, hint: 'e.g. Length' }
+                  - { label: Value, name: value, widget: string, hint: 'e.g. 16 weeks' }
+          - label: Timeline (key dates)
+            name: timeline
+            widget: object
+            summary: '{{fields.heading}}'
+            fields:
+              - { label: Heading, name: heading, widget: string, required: false, default: 'Key dates' }
+              - { label: Intro, name: intro, widget: text, required: false, hint: 'Markdown links allowed, e.g. [repo](https://...)' }
+              - label: Dates
+                name: items
+                widget: list
+                summary: '{{fields.date}}: {{fields.label}}'
+                fields:
+                  - { label: Date, name: date, widget: string, hint: 'e.g. 17 May 2026' }
+                  - { label: What happens, name: label, widget: string }
+                  - { label: Note, name: note, widget: string, required: false }
+          - label: Modules (curriculum or agenda)
+            name: modules
+            widget: object
+            summary: '{{fields.heading}}'
+            fields:
+              - { label: Heading, name: heading, widget: string, required: false, default: 'What you will learn' }
+              - { label: Intro, name: intro, widget: text, required: false, hint: 'Markdown links allowed, e.g. [repo](https://...)' }
+              - label: Modules
+                name: items
+                widget: list
+                summary: '{{fields.title}}'
+                fields:
+                  - { label: Small label, name: label, widget: string, required: false, hint: 'e.g. Weeks 1 to 4' }
+                  - { label: Title, name: title, widget: string }
+                  - { label: Description, name: text, widget: text, required: false }
+          - label: Cards (themes, winners, highlights)
+            name: cards
+            widget: object
+            summary: '{{fields.heading}}'
+            fields:
+              - { label: Heading, name: heading, widget: string, required: false }
+              - { label: Intro, name: intro, widget: text, required: false, hint: 'Markdown links allowed, e.g. [repo](https://...)' }
+              - { label: Highlight the first card, name: highlightFirst, widget: boolean, default: false, hint: 'Shows the first card in black, e.g. for a first-place team' }
+              - label: Cards
+                name: items
+                widget: list
+                summary: '{{fields.title}}'
+                fields:
+                  - { label: Small label, name: eyebrow, widget: string, required: false, hint: 'e.g. First place' }
+                  - { label: Title, name: title, widget: string }
+                  - { label: Text, name: text, widget: text, required: false }
+                  - { label: Link, name: url, widget: string, required: false, hint: 'Makes the whole card a link' }
+                  - label: Extra links
+                    name: links
+                    widget: list
+                    required: false
+                    summary: '{{fields.label}}'
+                    hint: 'Several links on one card, e.g. Slides, Video, Code'
+                    fields:
+                      - { label: Label, name: label, widget: string }
+                      - { label: URL, name: url, widget: string }
+                  - { label: Colour bar, name: color, widget: select, default: none, options: [none, gold, teaching, research, innovation, ink] }
+          - label: People
+            name: people
+            widget: object
+            summary: '{{fields.heading}}'
+            fields:
+              - { label: Heading, name: heading, widget: string, required: false, default: 'The people behind it' }
+              - { label: Intro, name: intro, widget: text, required: false, hint: 'Markdown links allowed, e.g. [repo](https://...)' }
+              - label: People
+                name: items
+                widget: list
+                summary: '{{fields.name}} ({{fields.role}})'
+                fields:
+                  - { label: Name, name: name, widget: string, hint: 'If this matches a name in Team, their Team photo is used automatically' }
+                  - { label: Role, name: role, widget: string, required: false, hint: 'e.g. Instructor, Mentor' }
+                  - { label: Photo, name: photo, widget: image, required: false }
+                  - { label: Link, name: url, widget: string, required: false, hint: 'e.g. LinkedIn' }
+          - label: Sessions (events, talks)
+            name: sessions
+            widget: object
+            summary: 'Sessions'
+            fields:
+              - { label: Heading for upcoming, name: heading, widget: string, default: 'Coming up' }
+              - { label: Heading for past, name: pastHeading, widget: string, default: 'Watch past sessions' }
+              - { label: Full calendar link, name: allUrl, widget: string, required: false, hint: 'e.g. the Luma calendar URL' }
+              - { label: Full calendar link text, name: allLabel, widget: string, required: false, default: 'Full calendar on Luma' }
+              - { label: Recordings link, name: recordingsUrl, widget: string, required: false, hint: 'e.g. YouTube playlist' }
+              - { label: Show the next session in the page header, name: featureNext, widget: boolean, default: true }
+              - label: Sessions
+                name: items
+                widget: list
+                summary: '{{fields.date}}: {{fields.title}}'
+                hint: 'Sessions dated today or later show under the upcoming heading; older ones move to past automatically on the next publish.'
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Speaker, name: speaker, widget: string, required: false }
+                  - { label: Speaker role or affiliation, name: affiliation, widget: string, required: false }
+                  - { label: Date, name: date, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', picker_utc: true }
+                  - { label: Time, name: time, widget: string, required: false, hint: 'e.g. 11:00 to 13:00 WAT' }
+                  - { label: Theme, name: theme, widget: string, required: false }
+                  - { label: Short description, name: summary, widget: text, required: false }
+                  - { label: Speaker photo, name: photo, widget: image, required: false }
+                  - { label: Registration link, name: registerUrl, widget: string, required: false, hint: 'The Luma event page' }
+                  - { label: Recording link, name: recordingUrl, widget: string, required: false, hint: 'YouTube link; its thumbnail is used automatically' }
+          - label: Photo gallery
+            name: gallery
+            widget: object
+            summary: '{{fields.heading}}'
+            fields:
+              - { label: Heading, name: heading, widget: string, required: false }
+              - label: Photos
+                name: items
+                widget: list
+                summary: '{{fields.caption}}'
+                fields:
+                  - { label: Photo, name: src, widget: image }
+                  - { label: Caption, name: caption, widget: string, required: false }
+          - label: Video
+            name: video
+            widget: object
+            summary: '{{fields.heading}}'
+            fields:
+              - { label: Heading, name: heading, widget: string, required: false }
+              - { label: YouTube link, name: url, widget: string }
+              - { label: Caption, name: caption, widget: string, required: false }
+          - label: Questions (FAQ)
+            name: faq
+            widget: object
+            summary: '{{fields.heading}}'
+            fields:
+              - { label: Heading, name: heading, widget: string, default: 'Questions' }
+              - label: Questions
+                name: items
+                widget: list
+                summary: '{{fields.question}}'
+                fields:
+                  - { label: Question, name: question, widget: string }
+                  - { label: Answer, name: answer, widget: markdown }
+          - label: Call to action
+            name: cta
+            widget: object
+            summary: '{{fields.heading}}'
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: Text, name: text, widget: string, required: false }
+              - { label: Button text, name: buttonLabel, widget: string }
+              - { label: Button link, name: buttonUrl, widget: string }
+              - { label: Colour, name: tone, widget: select, default: ink, options: [ink, gold, teaching, research, innovation] }
       - { label: Body, name: body, widget: markdown, hint: 'Full programme detail content' }
 
   # ─────────── Cohorts (archive) ───────────
@@ -141,7 +315,8 @@ collections:
         options: [completed, running, upcoming]
         default: completed
       - { label: Summary (1-3 sentences shown on archive page), name: summary, widget: text }
-      - { label: Cover image (cohort detail page hero), name: cover, widget: string, required: false, hint: 'Path or URL to a 21:9 hero image' }
+      - { label: Cover image (cohort page header and archive card), name: cover, widget: image, required: false, hint: 'A wide photo of the cohort. Upload one or paste a URL.' }
+      - *sections_field
       - { label: Body, name: body, widget: markdown, required: false, hint: 'Full cohort writeup - curriculum, teams, capstones, etc.' }
 
       # ─── Cohort details ───
@@ -346,4 +521,5 @@ collections:
       - { label: External link, name: externalUrl, widget: string, required: false, hint: 'Event page, recording, or write-up elsewhere.' }
       - { label: Featured, name: featured, widget: boolean, default: false }
       - { label: Draft, name: draft, widget: boolean, default: false }
+      - *sections_field
       - { label: Write-up, name: body, widget: markdown, hint: 'What happened at the event.' }

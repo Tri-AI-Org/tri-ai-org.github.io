@@ -24,7 +24,7 @@ const fmt = (date: Date) =>
     <div class="container news-head">
       <p class="news-bread">
         <a href="/blog">Blog</a>
-        <span aria-hidden="true">·</span>
+        <span aria-hidden="true">/</span>
         <span class={`tag tag-${d.division === 'parent' ? 'gold' : d.division}`}>{d.division}</span>
       </p>
       <p class="news-date mono">{fmt(d.date)}</p>
@@ -50,9 +50,9 @@ const fmt = (date: Date) =>
 
 <style is:global>
   .news-prose {
-    max-width: 720px;
+    max-width: 820px;
     margin-inline: auto;
-    font-size: 17px;
+    font-size: 18px;
     line-height: 1.8;
     color: var(--ink-mid);
   }
@@ -66,7 +66,10 @@ const fmt = (date: Date) =>
   .news-prose p { margin-bottom: 20px; }
   .news-prose a { color: var(--gold-deep); text-decoration: underline; }
   [data-theme='dark'] .news-prose a { color: var(--gold); }
-  .news-prose img { border-radius: 10px; margin: 28px 0; }
+  /* Show images at their own size (never stretched past it), centred. */
+  .news-prose img { display: block; max-width: 100%; height: auto; margin: 28px auto; border-radius: 10px; }
+  .news-prose ul, .news-prose ol { padding-left: 24px; margin-bottom: 20px; }
+  .news-prose li { margin-bottom: 8px; }
 </style>
 
 <style>
@@ -83,8 +86,7 @@ const fmt = (date: Date) =>
     margin-bottom: 22px;
     font-family: var(--font-mono);
     font-size: var(--t-mono);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
     justify-content: center;
   }
@@ -107,11 +109,15 @@ const fmt = (date: Date) =>
     max-width: 56ch;
     margin-inline: auto;
   }
+  /* The cover keeps its own proportions and is never enlarged past its
+     natural size, so small or square images stay sharp and uncropped. */
   .news-cover {
-    width: 100%;
-    aspect-ratio: 16/8;
-    object-fit: cover;
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 620px;
+    margin: 24px auto 0;
     border-radius: 12px;
-    margin-block: 24px 0;
   }
 </style>

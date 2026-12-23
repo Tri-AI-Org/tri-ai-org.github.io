@@ -30,7 +30,7 @@ const sectionRoster = [
   { id: 'cohorts',       label: 'Cohorts',           hasContent: cohorts.length > 0 },
   { id: 'courses',       label: 'Courses',           hasContent: courses.length > 0 },
   { id: 'watch-parties', label: 'Watch parties',     hasContent: watchParties.length > 0 },
-  { id: 'colloquium',    label: 'Expert colloquium', hasContent: colloquia.length > 0 },
+  { id: 'colloquium',    label: 'Colloquium Series', hasContent: colloquia.length > 0 },
 ];
 
 // Format helper: pad single-digit section numbers to two digits.
@@ -48,7 +48,7 @@ const numberFor = (id: string) =>
 
 <Base
   title="Programmes - TRI AI Teaching"
-  description="TRI AI Teaching runs cohort programmes, partner-delivered courses, watch parties, and an expert colloquium series. Everything we run is free to join."
+  description="TRI AI Teaching runs cohort programmes, partner-delivered courses, watch parties, and the Colloquium Series. Everything we run is free to join."
 >
   <section class="hero-pg">
     <div class="container">
@@ -118,7 +118,7 @@ const numberFor = (id: string) =>
               >
                 Current cohort: C{String(cohortArchive[0].data.number).padStart(2, '0')} <span aria-hidden="true">→</span>
               </a>
-              <a href="/programmes/tri-ai-saturdays/cohorts" class="archive-link">
+              <a href="/programmes/tri-ai-saturdays/#cohorts" class="archive-link">
                 All cohorts <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -151,7 +151,7 @@ const numberFor = (id: string) =>
               </div>
               <h3 class="course-title">{c.data.title}</h3>
               <p class="course-summary">{c.data.summary}</p>
-              {c.data.duration && <p class="course-duration mono">{c.data.duration} · {c.data.level}</p>}
+              {c.data.duration && <p class="course-duration mono">{c.data.duration}, {c.data.level}</p>}
             </a>
           ))}
         </div>
@@ -208,7 +208,7 @@ const numberFor = (id: string) =>
         <div data-reveal>
           <SectionHeader
             num={numberFor("colloquium")}
-            eyebrow="Expert colloquium"
+            eyebrow="Colloquium Series"
             title="An invited speaker series."
             description="Practising AI researchers and engineers presenting their work to the TRI AI community."
           />
@@ -280,8 +280,7 @@ const numberFor = (id: string) =>
   }
   .hero-pg-index a {
     font-size: var(--t-mono);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-mid);
     text-decoration: none;
     display: inline-flex;
@@ -367,8 +366,7 @@ const numberFor = (id: string) =>
   .prog-row-loc {
     color: var(--ink-faint);
     font-size: var(--t-mono-sm);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
   }
 
   .prog-row-title {
@@ -388,8 +386,7 @@ const numberFor = (id: string) =>
   .prog-row-cta {
     font-size: 12px;
     font-family: var(--font-mono);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink);
     transition: color 0.2s;
   }
@@ -408,8 +405,7 @@ const numberFor = (id: string) =>
   .archive-line {
     color: var(--ink-mid);
     font-size: var(--t-mono);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
   }
   .archive-num {
     color: var(--teaching);
@@ -419,8 +415,7 @@ const numberFor = (id: string) =>
   .archive-link {
     font-family: var(--font-mono);
     font-size: var(--t-mono);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink);
     text-decoration: none;
     border-bottom: 1px solid var(--line-strong);
@@ -469,8 +464,7 @@ const numberFor = (id: string) =>
   }
   .course-partner {
     font-size: var(--t-mono-sm);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
   }
   .course-title {
@@ -489,8 +483,7 @@ const numberFor = (id: string) =>
   }
   .course-duration {
     font-size: var(--t-mono-sm);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--ink-faint);
   }
 
