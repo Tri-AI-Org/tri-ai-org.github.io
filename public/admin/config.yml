@@ -97,7 +97,7 @@ collections:
           - { label: 'Cohort programme (multi-week)', value: cohort }
           - { label: 'Course (partner-delivered)', value: course }
           - { label: 'Watch party (group viewings)', value: watch-party }
-          - { label: 'Expert colloquium (talk series)', value: colloquium }
+          - { label: 'Colloquium Series (talk series)', value: colloquium }
           - { label: 'Research initiative', value: research-init }
           - { label: 'Innovation lab', value: lab }
         default: cohort
