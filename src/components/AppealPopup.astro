@@ -9,6 +9,7 @@
  */
 import appeal from '../data/appeal.json';
 import AppealProgress from './AppealProgress.astro';
+import AppealGraphic from './AppealGraphic.astro';
 
 // Pages where it would interrupt someone already donating or checking something.
 const path = Astro.url.pathname.replace(/\/$/, '');
@@ -17,25 +18,26 @@ const quiet = ['/donate', '/privacy', '/terms', '/programmes/tri-ai-saturdays/ve
 
 {appeal.enabled && !quiet && (
   <dialog
-    class="apl"
+    class:list={["apl", appeal.festive && "apl-festive"]}
     aria-labelledby="appeal-title"
     data-appeal
     data-start={appeal.startDate}
     data-end={appeal.endDate}
   >
+    <button type="button" class="apl-close" aria-label="Close" data-appeal-close>
+      <svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 3l8 8M11 3l-8 8" />
+      </svg>
+    </button>
+    {appeal.festive && <AppealGraphic />}
     <div class="apl-body">
-      <button type="button" class="apl-close" aria-label="Close" data-appeal-close>
-        <svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-          <path d="M3 3l8 8M11 3l-8 8" />
-        </svg>
-      </button>
       <h2 id="appeal-title" class="apl-h" tabindex="-1" autofocus>{appeal.heading}</h2>
       <p>{appeal.message}</p>
       <p class="apl-ask">{appeal.ask}</p>
       <AppealProgress />
       <div class="apl-actions">
         <a href={`/donate?amount=${appeal.suggestedAmount}`} class="btn btn-primary btn-arrow" data-appeal-donate>{appeal.buttonLabel}</a>
-        <button type="button" class="btn btn-ghost" data-appeal-close>Not now</button>
+        <button type="button" class="apl-later" data-appeal-close>Not now</button>
       </div>
     </div>
   </dialog>
@@ -92,41 +94,54 @@ const quiet = ['/donate', '/privacy', '/terms', '/programmes/tri-ai-saturdays/ve
     border-radius: 12px;
     background: var(--bg-elev);
     color: var(--ink);
-    overflow-y: auto;
+    overflow: hidden auto;
   }
   .apl::backdrop { background: rgba(0, 0, 0, 0.55); }
+  .apl-festive { border: 0; }
   .apl-body {
-    position: relative;
     display: grid;
-    gap: 16px;
-    padding: 32px;
+    gap: 14px;
+    padding: 28px 32px 20px;
   }
-  .apl-h { font-size: 24px; padding-right: 32px; outline: none; }
-  .apl p { font-size: 15.5px; line-height: 1.6; }
+  .apl-h { font-size: 26px; letter-spacing: -0.02em; outline: none; }
+  .apl:not(.apl-festive) .apl-h { padding-right: 32px; }
+  .apl p { font-size: 15.5px; line-height: 1.6; text-wrap: pretty; }
   .apl .apl-ask { color: var(--ink); font-weight: 600; }
-  .apl-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .apl-actions { display: grid; gap: 4px; margin-top: 6px; }
+  .apl-actions .btn { justify-content: center; font-size: 16px; padding-block: 15px; }
+  .apl-later {
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--ink-mid);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .apl-later:hover { color: var(--ink); text-decoration: underline; }
   .apl-close {
     position: absolute;
-    top: 16px;
-    right: 16px;
+    z-index: 1;
+    top: 10px;
+    right: 10px;
     display: grid;
     place-items: center;
     width: 44px;
     height: 44px;
     border: 0;
-    border-radius: 8px;
+    border-radius: 999px;
     background: transparent;
     color: var(--ink-mid);
     cursor: pointer;
   }
   .apl-close:hover { background: var(--line); color: var(--ink); }
+  .apl-festive .apl-close { background: rgba(10, 17, 34, 0.55); color: #fff; }
+  .apl-festive .apl-close:hover { background: #0A1122; }
 
   @media (max-width: 560px) {
     .apl { margin-bottom: 16px; }
-    .apl-body { padding: 24px 20px 20px; gap: 14px; }
-    .apl-h { font-size: 21px; }
-    .apl-close { top: 10px; right: 6px; }
+    .apl-body { padding: 22px 20px 12px; gap: 12px; }
+    .apl-h { font-size: 23px; }
     .apl p { font-size: 15px; }
-    .apl-actions .btn { flex: 1; justify-content: center; }
   }
 </style>

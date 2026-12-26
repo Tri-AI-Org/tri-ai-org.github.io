@@ -534,8 +534,9 @@ collections:
         file: src/data/appeal.json
         fields:
           - { label: Show the appeal, name: enabled, widget: boolean, default: false, hint: 'Turns off the popup and the progress bar on the donate page. The popup also stops by itself after the end date.' }
+          - { label: Show the New Year graphic, name: festive, widget: boolean, default: false, hint: 'Fireworks over Lagos at the top of the popup.' }
           - { label: Heading, name: heading, widget: string }
-          - { label: Message, name: message, widget: text, hint: 'Keep it to two or three sentences.' }
+          - { label: Message, name: message, widget: text, hint: 'Keep it to one or two short sentences.' }
           - { label: The ask, name: ask, widget: text, hint: 'How much, by when. Shown in bold. If you change the goal or end date below, update it here too.' }
           - { label: Button text, name: buttonLabel, widget: string, default: Donate }
           - { label: Suggested amount (Naira), name: suggestedAmount, widget: number, value_type: int, min: 100, max: 2000000, hint: 'Filled in on the donate page. Donors can change it.' }
