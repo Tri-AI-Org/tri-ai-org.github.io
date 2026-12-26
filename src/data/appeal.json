@@ -1,8 +1,10 @@
 {
   "enabled": true,
   "festive": true,
-  "heading": "Help us start 2027 strong",
-  "message": "This year, 3,134 people from 83 countries signed up to learn AI with us, for free. Help us hire our first full-time staff.",
+  "video": "",
+  "videoLabel": "Watch our 2026 recap",
+  "heading": "Help us do even more in 2027",
+  "message": "This year, 3,134 people from 83 countries signed up to learn AI with us, for free.",
   "ask": "If 500 of us give ₦15,000 (about €10), we reach ₦7.5 million by 6 January.",
   "buttonLabel": "Donate",
   "suggestedAmount": 15000,

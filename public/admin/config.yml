@@ -535,6 +535,8 @@ collections:
         fields:
           - { label: Show the appeal, name: enabled, widget: boolean, default: false, hint: 'Turns off the popup and the progress bar on the donate page. The popup also stops by itself after the end date.' }
           - { label: Show the New Year graphic, name: festive, widget: boolean, default: false, hint: 'Fireworks over Lagos at the top of the popup.' }
+          - { label: Video, name: video, widget: file, required: false, hint: 'Optional MP4, played only when a visitor taps the button on the graphic. Keep it under about 15 MB so it works on mobile data.' }
+          - { label: Video button text, name: videoLabel, widget: string, required: false, default: 'Watch our recap' }
           - { label: Heading, name: heading, widget: string }
           - { label: Message, name: message, widget: text, hint: 'Keep it to one or two short sentences.' }
           - { label: The ask, name: ask, widget: text, hint: 'How much, by when. Shown in bold. If you change the goal or end date below, update it here too.' }

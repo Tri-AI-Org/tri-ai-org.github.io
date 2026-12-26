@@ -18,7 +18,7 @@ const quiet = ['/donate', '/privacy', '/terms', '/programmes/tri-ai-saturdays/ve
 
 {appeal.enabled && !quiet && (
   <dialog
-    class:list={["apl", appeal.festive && "apl-festive"]}
+    class:list={["apl", (appeal.festive || appeal.video) && "apl-festive"]}
     aria-labelledby="appeal-title"
     data-appeal
     data-start={appeal.startDate}
@@ -29,7 +29,17 @@ const quiet = ['/donate', '/privacy', '/terms', '/programmes/tri-ai-saturdays/ve
         <path d="M3 3l8 8M11 3l-8 8" />
       </svg>
     </button>
-    {appeal.festive && <AppealGraphic />}
+    {(appeal.festive || appeal.video) && (
+      <div class="apl-top" data-appeal-top>
+        <AppealGraphic />
+        {appeal.video && (
+          <button type="button" class="apl-play" data-appeal-play data-video={appeal.video}>
+            <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z" /></svg>
+            {appeal.videoLabel}
+          </button>
+        )}
+      </div>
+    )}
     <div class="apl-body">
       <h2 id="appeal-title" class="apl-h" tabindex="-1" autofocus>{appeal.heading}</h2>
       <p>{appeal.message}</p>
@@ -79,6 +89,19 @@ const quiet = ['/donate', '/privacy', '/terms', '/programmes/tri-ai-saturdays/ve
       b.addEventListener('click', () => dialog.close()));
     // The body fills the dialog, so a click on the dialog itself is the backdrop.
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    // The video is only fetched when asked for, to spare visitors' data.
+    const play = dialog.querySelector<HTMLElement>('[data-appeal-play]');
+    play?.addEventListener('click', () => {
+      const video = document.createElement('video');
+      video.src = play.dataset.video!;
+      video.controls = true;
+      video.playsInline = true;
+      video.className = 'apl-video';
+      dialog.querySelector('[data-appeal-top]')!.replaceChildren(video);
+      video.focus();
+      video.play().catch(() => {}); // the controls are there if the browser refuses
+      dialog.addEventListener('close', () => video.pause());
+    });
     dialog.querySelector('[data-appeal-donate]')?.addEventListener('click', () => hideUntil(end));
   }
 </script>
@@ -98,6 +121,34 @@ const quiet = ['/donate', '/privacy', '/terms', '/programmes/tri-ai-saturdays/ve
   }
   .apl::backdrop { background: rgba(0, 0, 0, 0.55); }
   .apl-festive { border: 0; }
+  .apl-top { position: relative; }
+  .apl-play {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    color: #141414;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .apl-play:hover { background: var(--gold); }
+  .apl-top :global(.apl-video) {
+    display: block;
+    width: 100%;
+    max-height: 55dvh;
+    background: #000;
+  }
   .apl-body {
     display: grid;
     gap: 14px;
