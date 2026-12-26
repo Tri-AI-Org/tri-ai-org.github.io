@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Newsletter from '../components/Newsletter.astro';
+import AppealProgress from '../components/AppealProgress.astro';
+import appeal from '../data/appeal.json';
 
 // ─── Donation integration ───────────────────────────────────────────
 // We use a hosted Paystack Payment Page. Donors enter card details
@@ -32,6 +34,15 @@ const tiers = [
   { amount: 500_000, label: 'Underwrite a research milestone' },
 ];
 
+// Accounts for direct transfers, as supplied by TRI AI on 26 Dec 2026.
+// Transfers don't pass through Paystack, so they are not in the appeal total.
+const ACCOUNT_NAME = 'Artificial Intelligence Teaching Research And Innovation For Africa Ltd/Gte';
+const accounts = [
+  { currency: 'Naira', number: '4230036984' },
+  { currency: 'US dollar', number: '4092201908', swift: 'PRDTNGLA222', sort: '076172221' },
+  { currency: 'British pound', number: '4092202149', swift: 'PRDTNGLA222', sort: '076172221' },
+];
+
 // Human-readable currency formatter for the page.
 const ngn = (n: number) => '₦' + n.toLocaleString('en-NG');
 ---
@@ -52,6 +63,7 @@ const ngn = (n: number) => '₦' + n.toLocaleString('en-NG');
       </div>
 
       <aside class="donate-card">
+        {appeal.enabled && <div class="donate-progress"><AppealProgress /></div>}
         <p class="mono-faint">Choose an amount</p>
         <div class="tiers">
           {tiers.map(t => (
@@ -104,7 +116,41 @@ const ngn = (n: number) => '₦' + n.toLocaleString('en-NG');
         <p class="donate-note">
           You'll be redirected to Paystack to complete the donation. Cards, bank transfer, and USSD are all supported. Receipt will be emailed by Paystack after payment.
         </p>
+        <p class="donate-note">Prefer to transfer? <a href="#bank-transfer">See our bank details</a>.</p>
       </aside>
+    </div>
+  </section>
+
+  <hr class="divider-rule" />
+
+  <section class="section-tight" id="bank-transfer">
+    <div class="container">
+      <h2 class="d-h2 bank-h">Give by bank transfer.</h2>
+      <p class="lede">Choose the account that matches the currency you are sending.</p>
+      <div class="bank-accounts">
+        {accounts.map(a => (
+          <div class="bank-card">
+            <h3>{a.currency}</h3>
+            <dl>
+              <dt>Account number</dt>
+              <dd class="bank-number">
+                <span>{a.number}</span>
+                <button type="button" data-copy={a.number} aria-label={`Copy ${a.currency} account number`}>Copy</button>
+              </dd>
+              <dt>Bank</dt>
+              <dd>Polaris Bank</dd>
+              {a.swift && <><dt>SWIFT code</dt><dd>{a.swift}</dd></>}
+              {a.sort && <><dt>Sort code</dt><dd>{a.sort}</dd></>}
+            </dl>
+          </div>
+        ))}
+      </div>
+      <dl class="bank-shared">
+        <div><dt>Account name</dt><dd>{ACCOUNT_NAME}</dd></div>
+        <div><dt>Bank address</dt><dd>82 Abeokuta Road, Ijebu-Ode, Ogun State, 120101</dd></div>
+        <div><dt>Our address</dt><dd>No 12 Prof. Maduabuchi Dukor Close, Liverpool Estate, Satellite Town, Lagos, 100209</dd></div>
+        <div><dt>Registered number</dt><dd>RC 1839949</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -116,7 +162,7 @@ const ngn = (n: number) => '₦' + n.toLocaleString('en-NG');
       <div class="d-other">
         <div class="d-other-card">
           <div class="accent-bar accent-gold"></div>
-          <h3>Bank transfer</h3>
+          <h3>Organisations</h3>
           <p>For organisational gifts and recurring institutional support, contact <a href="mailto:finance@tri-ai.org">finance@tri-ai.org</a>.</p>
         </div>
         <div class="d-other-card">
@@ -204,7 +250,23 @@ const ngn = (n: number) => '₦' + n.toLocaleString('en-NG');
         selected = Number(custom.value);
         setCtaState(selected);
       });
+
+      // /donate?amount=15000 (used by the appeal popup) pre-fills the amount.
+      var preset = Number(new URLSearchParams(location.search).get('amount'));
+      if (preset > 0) {
+        custom.value = Math.round(preset);
+        setCtaState(Math.round(preset));
+      }
     }
+
+    document.querySelectorAll('[data-copy]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        navigator.clipboard.writeText(b.dataset.copy).then(function () {
+          b.textContent = 'Copied';
+          setTimeout(function () { b.textContent = 'Copy'; }, 2000);
+        }, function () {});
+      });
+    });
 
     // Block accidental click on a disabled CTA (e.g. via keyboard/Enter).
     if (cta) {
@@ -247,6 +309,8 @@ const ngn = (n: number) => '₦' + n.toLocaleString('en-NG');
     top: 96px;
   }
   .donate-card .mono-faint { margin-bottom: 12px; }
+  .donate-progress:has([hidden]) { display: none; }
+  .donate-progress { margin-bottom: 24px; }
 
   .tiers {
     display: grid;
@@ -359,6 +423,54 @@ const ngn = (n: number) => '₦' + n.toLocaleString('en-NG');
     line-height: 1.5;
   }
 
+  .donate-note a { color: var(--ink); text-decoration: underline; }
+
+  #bank-transfer { scroll-margin-top: 80px; }
+  .d-h2.bank-h { margin-bottom: 8px; }
+  .bank-accounts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-block: 28px 32px;
+  }
+  .bank-card {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg-elev);
+  }
+  .bank-card h3 { margin-bottom: 14px; }
+  .bank-card dt, .bank-shared dt { font-size: var(--t-small); color: var(--ink-mid); }
+  .bank-card dd, .bank-shared dd { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.5; }
+  .bank-card dd + dt { margin-top: 12px; }
+  .bank-card .bank-number {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .bank-number button {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .bank-number button:hover { border-color: var(--ink); }
+  .bank-shared {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 40px;
+  }
+
   .d-h2 {
     font-size: clamp(24px, 3vw, 32px);
     font-weight: 700;
@@ -396,6 +508,6 @@ const ngn = (n: number) => '₦' + n.toLocaleString('en-NG');
   @media (max-width: 920px) {
     .hero-d-inner { grid-template-columns: 1fr; }
     .donate-card { position: static; }
-    .d-other { grid-template-columns: 1fr; }
+    .d-other, .bank-accounts, .bank-shared { grid-template-columns: 1fr; }
   }
 </style>

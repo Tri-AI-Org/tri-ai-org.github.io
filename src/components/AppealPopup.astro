@@ -1,0 +1,242 @@
+---
+/**
+ * AppealPopup - the time-limited donation appeal.
+ *
+ * Wording, goal and dates live in src/data/appeal.json ("Donation appeal" in
+ * the CMS). Opens a few seconds after arrival, between the start and end
+ * dates. Once shown it stays away for 3 days, leaving a small corner button
+ * that opens it again; following the donate button hides
+ * it for the rest of the appeal.
+ */
+import appeal from '../data/appeal.json';
+import AppealProgress from './AppealProgress.astro';
+import AppealGraphic from './AppealGraphic.astro';
+
+// Pages where it would interrupt someone already donating or checking something.
+const path = Astro.url.pathname.replace(/\/$/, '');
+const quiet = ['/donate', '/privacy', '/terms', '/programmes/tri-ai-saturdays/verify'].includes(path);
+---
+
+{appeal.enabled && !quiet && (
+  <>
+  <dialog
+    class:list={["apl", (appeal.festive || appeal.video) && "apl-festive"]}
+    aria-labelledby="appeal-title"
+    data-appeal
+    data-start={appeal.startDate}
+    data-end={appeal.endDate}
+  >
+    <button type="button" class="apl-close" aria-label="Close" data-appeal-close>
+      <svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 3l8 8M11 3l-8 8" />
+      </svg>
+    </button>
+    {(appeal.festive || appeal.video) && (
+      <div class="apl-top" data-appeal-top>
+        <AppealGraphic />
+        {appeal.video && (
+          <button type="button" class="apl-play" data-appeal-play data-video={appeal.video}>
+            <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor" /></svg>
+            {appeal.videoLabel}
+          </button>
+        )}
+      </div>
+    )}
+    <div class="apl-body">
+      <h2 id="appeal-title" class="apl-h" tabindex="-1" autofocus>{appeal.heading}</h2>
+      <p>{appeal.message}</p>
+      <p class="apl-ask">{appeal.ask}</p>
+      <AppealProgress />
+      <div class="apl-actions">
+        <a href={`/donate?amount=${appeal.suggestedAmount}`} class="btn btn-primary btn-arrow" data-appeal-donate>{appeal.buttonLabel}</a>
+        <button type="button" class="apl-later" data-appeal-close>Not now</button>
+      </div>
+    </div>
+  </dialog>
+  <button type="button" class="apl-reopen" data-appeal-reopen hidden>
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14S1.5 10.2 1.5 5.7A3.4 3.4 0 0 1 8 4.2a3.4 3.4 0 0 1 6.5 1.5C14.5 10.2 8 14 8 14z" fill="currentColor" /></svg>
+    Support TRI AI
+  </button>
+  </>
+)}
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-appeal]');
+  const DELAY = 4000;
+  const SNOOZE = 3 * 24 * 60 * 60 * 1000;
+
+  if (dialog) {
+    const start = Date.parse(`${dialog.dataset.start}T00:00:00+01:00`);
+    const end = Date.parse(`${dialog.dataset.end}T23:59:59+01:00`);
+    // Keyed by end date, so a new appeal is shown to everyone again.
+    const key = `triai-appeal-${dialog.dataset.end}`;
+    const hideUntil = (time: number) => {
+      try { localStorage.setItem(key, String(time)); } catch {}
+    };
+    const hidden = () => {
+      try { return Date.now() < Number(localStorage.getItem(key)); } catch { return false; }
+    };
+
+    const show = () => {
+      dialog.showModal();
+      dialog.dispatchEvent(new Event('appeal:open'));
+    };
+
+    const reopen = document.querySelector<HTMLButtonElement>('[data-appeal-reopen]');
+    const running = Date.now() >= start && Date.now() <= end;
+    if (reopen && running) {
+      reopen.hidden = !hidden();
+      reopen.addEventListener('click', show);
+      dialog.addEventListener('close', () => { reopen.hidden = false; });
+    }
+
+    const open = () => {
+      if (!running || dialog.open || hidden()) return;
+      // Don't interrupt someone filling in a form; try again shortly.
+      if (document.activeElement?.matches('input, textarea, select')) {
+        setTimeout(open, DELAY);
+        return;
+      }
+      show();
+      // Saved on opening, not closing: a close event can be lost if the visitor
+      // leaves the page straight away.
+      hideUntil(Date.now() + SNOOZE);
+    };
+    setTimeout(open, DELAY);
+
+    dialog.querySelectorAll('[data-appeal-close]').forEach((b) =>
+      b.addEventListener('click', () => dialog.close()));
+    // The body fills the dialog, so a click on the dialog itself is the backdrop.
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    // The video is only fetched when asked for, to spare visitors' data.
+    const play = dialog.querySelector<HTMLElement>('[data-appeal-play]');
+    play?.addEventListener('click', () => {
+      const video = document.createElement('video');
+      video.src = play.dataset.video!;
+      video.controls = true;
+      video.playsInline = true;
+      video.className = 'apl-video';
+      dialog.querySelector('[data-appeal-top]')!.replaceChildren(video);
+      video.focus();
+      video.play().catch(() => {}); // the controls are there if the browser refuses
+      dialog.addEventListener('close', () => video.pause());
+    });
+    dialog.querySelector('[data-appeal-donate]')?.addEventListener('click', () => hideUntil(end));
+  }
+</script>
+
+<style>
+  .apl {
+    width: min(480px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--gold);
+    border-radius: 12px;
+    background: var(--bg-elev);
+    color: var(--ink);
+    overflow: hidden auto;
+  }
+  .apl::backdrop { background: rgba(0, 0, 0, 0.55); }
+  .apl-festive { border: 0; }
+  .apl-top { position: relative; }
+  .apl-play {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    color: #141414;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .apl-play svg { flex: none; width: 12px; height: 14px; }
+  .apl-play:hover { background: var(--gold); }
+  .apl-top :global(.apl-video) {
+    display: block;
+    width: 100%;
+    max-height: 55dvh;
+    background: #000;
+  }
+  .apl-body {
+    display: grid;
+    gap: 14px;
+    padding: 28px 32px 20px;
+  }
+  .apl-h { font-size: 26px; letter-spacing: -0.02em; text-wrap: balance; outline: none; }
+  .apl:not(.apl-festive) .apl-h { padding-right: 32px; }
+  .apl p { font-size: 15.5px; line-height: 1.6; text-wrap: pretty; }
+  .apl .apl-ask { color: var(--ink); font-weight: 600; }
+  .apl-actions { display: grid; gap: 4px; margin-top: 6px; }
+  .apl-actions .btn { justify-content: center; font-size: 16px; padding-block: 15px; }
+  .apl-later {
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--ink-mid);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .apl-later:hover { color: var(--ink); text-decoration: underline; }
+  .apl-close {
+    position: absolute;
+    z-index: 1;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-mid);
+    cursor: pointer;
+  }
+  .apl-close:hover { background: var(--line); color: var(--ink); }
+  .apl-festive .apl-close { background: rgba(10, 17, 34, 0.55); color: #fff; }
+  .apl-festive .apl-close:hover { background: #0A1122; }
+
+  .apl-reopen {
+    position: fixed;
+    z-index: 40;
+    right: 16px;
+    bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #141414;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .apl-reopen[hidden] { display: none; }
+  .apl-reopen:hover { background: var(--gold-deep); color: #fff; }
+  .apl-reopen svg { flex: none; width: 16px; height: 16px; }
+
+  @media (max-width: 560px) {
+    .apl { margin-bottom: 16px; }
+    .apl-body { padding: 22px 20px 12px; gap: 12px; }
+    .apl-h { font-size: 21px; }
+    .apl p { font-size: 15px; }
+  }
+</style>

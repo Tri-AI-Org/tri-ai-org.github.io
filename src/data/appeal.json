@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "festive": true,
+  "video": "/uploads/tri-ai-recap-2026.mp4",
+  "videoLabel": "Watch our 2026 recap",
+  "heading": "Help us do even more in 2027",
+  "message": "This year, 3,134 people from 83 countries signed up to learn AI with us, for free.",
+  "ask": "If 500 of us give ₦15,000 (about €10), we reach ₦7.5 million by 6 January.",
+  "buttonLabel": "Donate",
+  "suggestedAmount": 15000,
+  "goal": 7500000,
+  "startDate": "2026-11-01",
+  "endDate": "2027-01-06",
+  "showTotalFrom": 1
+}
