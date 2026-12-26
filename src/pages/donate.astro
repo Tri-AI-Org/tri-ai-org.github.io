@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Newsletter from '../components/Newsletter.astro';
+import AppealProgress from '../components/AppealProgress.astro';
+import appeal from '../data/appeal.json';
 
 // ─── Donation integration ───────────────────────────────────────────
 // We use a hosted Paystack Payment Page. Donors enter card details
@@ -52,6 +54,7 @@ const ngn = (n: number) => '₦' + n.toLocaleString('en-NG');
       </div>
 
       <aside class="donate-card">
+        {appeal.enabled && <div class="donate-progress"><AppealProgress /></div>}
         <p class="mono-faint">Choose an amount</p>
         <div class="tiers">
           {tiers.map(t => (
@@ -204,6 +207,13 @@ const ngn = (n: number) => '₦' + n.toLocaleString('en-NG');
         selected = Number(custom.value);
         setCtaState(selected);
       });
+
+      // /donate?amount=15000 (used by the appeal popup) pre-fills the amount.
+      var preset = Number(new URLSearchParams(location.search).get('amount'));
+      if (preset > 0) {
+        custom.value = Math.round(preset);
+        setCtaState(Math.round(preset));
+      }
     }
 
     // Block accidental click on a disabled CTA (e.g. via keyboard/Enter).
@@ -247,6 +257,8 @@ const ngn = (n: number) => '₦' + n.toLocaleString('en-NG');
     top: 96px;
   }
   .donate-card .mono-faint { margin-bottom: 12px; }
+  .donate-progress:has([hidden]) { display: none; }
+  .donate-progress { margin-bottom: 24px; }
 
   .tiers {
     display: grid;

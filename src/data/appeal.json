@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "heading": "Help us start 2027 strong",
+  "message": "This year, 3,134 people from 83 countries signed up to learn AI with us, for free. We did it without a single full-time employee. In 2027 we want to run Cohort 11 and hire our first full-time staff.",
+  "ask": "We are raising ₦7.5 million (about €5,000) by 6 January. If 500 of us give ₦15,000 (about €10), we will get there.",
+  "buttonLabel": "Donate",
+  "suggestedAmount": 15000,
+  "goal": 7500000,
+  "startDate": "2026-12-25",
+  "endDate": "2027-01-06",
+  "showTotalFrom": 100000
+}

@@ -1,0 +1,135 @@
+---
+/**
+ * AppealPopup - the time-limited donation appeal.
+ *
+ * Wording, goal and dates live in src/data/appeal.json ("Donation appeal" in
+ * the CMS). Opens a few seconds after arrival, between the start and end
+ * dates. Closing it hides it for 3 days; following the donate button hides
+ * it for the rest of the appeal.
+ */
+import appeal from '../data/appeal.json';
+import AppealProgress from './AppealProgress.astro';
+
+// Pages where it would interrupt someone already donating or checking something.
+const path = Astro.url.pathname.replace(/\/$/, '');
+const quiet = ['/donate', '/privacy', '/terms', '/programmes/tri-ai-saturdays/verify'].includes(path);
+---
+
+{appeal.enabled && !quiet && (
+  <dialog
+    class="apl"
+    aria-labelledby="appeal-title"
+    data-appeal
+    data-start={appeal.startDate}
+    data-end={appeal.endDate}
+  >
+    <div class="apl-body">
+      <button type="button" class="apl-close" aria-label="Close" data-appeal-close>
+        <svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 3l8 8M11 3l-8 8" />
+        </svg>
+      </button>
+      <h2 id="appeal-title" class="apl-h" tabindex="-1" autofocus>{appeal.heading}</h2>
+      <p>{appeal.message}</p>
+      <p class="apl-ask">{appeal.ask}</p>
+      <AppealProgress />
+      <div class="apl-actions">
+        <a href={`/donate?amount=${appeal.suggestedAmount}`} class="btn btn-primary btn-arrow" data-appeal-donate>{appeal.buttonLabel}</a>
+        <button type="button" class="btn btn-ghost" data-appeal-close>Not now</button>
+      </div>
+    </div>
+  </dialog>
+)}
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-appeal]');
+  const DELAY = 4000;
+  const SNOOZE = 3 * 24 * 60 * 60 * 1000;
+
+  if (dialog) {
+    const start = Date.parse(`${dialog.dataset.start}T00:00:00+01:00`);
+    const end = Date.parse(`${dialog.dataset.end}T23:59:59+01:00`);
+    // Keyed by end date, so a new appeal is shown to everyone again.
+    const key = `triai-appeal-${dialog.dataset.end}`;
+    const hideUntil = (time: number) => {
+      try { localStorage.setItem(key, String(time)); } catch {}
+    };
+    const hidden = () => {
+      try { return Date.now() < Number(localStorage.getItem(key)); } catch { return false; }
+    };
+
+    const open = () => {
+      if (Date.now() < start || Date.now() > end || hidden()) return;
+      // Don't interrupt someone filling in a form; try again shortly.
+      if (document.activeElement?.matches('input, textarea, select')) {
+        setTimeout(open, DELAY);
+        return;
+      }
+      dialog.showModal();
+      dialog.dispatchEvent(new Event('appeal:open'));
+    };
+    setTimeout(open, DELAY);
+
+    dialog.querySelectorAll('[data-appeal-close]').forEach((b) =>
+      b.addEventListener('click', () => dialog.close()));
+    // The body fills the dialog, so a click on the dialog itself is the backdrop.
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    let donating = false;
+    // Covers the buttons, the backdrop and the Escape key.
+    dialog.addEventListener('close', () => { if (!donating) hideUntil(Date.now() + SNOOZE); });
+    dialog.querySelector('[data-appeal-donate]')?.addEventListener('click', () => {
+      donating = true;
+      hideUntil(end);
+    });
+  }
+</script>
+
+<style>
+  .apl {
+    width: min(480px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--gold);
+    border-radius: 12px;
+    background: var(--bg-elev);
+    color: var(--ink);
+    overflow-y: auto;
+  }
+  .apl::backdrop { background: rgba(0, 0, 0, 0.55); }
+  .apl-body {
+    position: relative;
+    display: grid;
+    gap: 16px;
+    padding: 32px;
+  }
+  .apl-h { font-size: 24px; padding-right: 32px; outline: none; }
+  .apl p { font-size: 15.5px; line-height: 1.6; }
+  .apl .apl-ask { color: var(--ink); font-weight: 600; }
+  .apl-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .apl-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink-mid);
+    cursor: pointer;
+  }
+  .apl-close:hover { background: var(--line); color: var(--ink); }
+
+  @media (max-width: 560px) {
+    .apl { margin-bottom: 16px; }
+    .apl-body { padding: 24px 20px 20px; gap: 14px; }
+    .apl-h { font-size: 21px; }
+    .apl-close { top: 10px; right: 6px; }
+    .apl p { font-size: 15px; }
+    .apl-actions .btn { flex: 1; justify-content: center; }
+  }
+</style>

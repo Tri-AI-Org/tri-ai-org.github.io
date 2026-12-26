@@ -1,0 +1,61 @@
+---
+/**
+ * AppealProgress - "₦X raised of ₦Y" with a bar.
+ *
+ * Hidden until /.netlify/functions/donations answers and the total has
+ * reached `showTotalFrom`, so a missing key or an outage shows nothing
+ * rather than a wrong number. Inside a dialog it waits for `appeal:open`.
+ */
+import appeal from '../data/appeal.json';
+
+const ngn = (n: number) => '₦' + n.toLocaleString('en-NG');
+---
+
+<div class="ap" data-appeal-progress data-goal={appeal.goal} data-from={appeal.showTotalFrom} data-end={appeal.endDate} hidden>
+  <p class="ap-text"><strong data-appeal-raised></strong> raised of {ngn(appeal.goal)}</p>
+  <div class="ap-track" aria-hidden="true"><div class="ap-fill" data-appeal-fill></div></div>
+  <p class="ap-count" data-appeal-count></p>
+</div>
+
+<script>
+  const bars = document.querySelectorAll<HTMLElement>('[data-appeal-progress]');
+
+  async function load(bar: HTMLElement) {
+    if (Date.now() > Date.parse(`${bar.dataset.end}T23:59:59+01:00`)) return;
+    try {
+      const res = await fetch('/.netlify/functions/donations');
+      if (!res.ok) return;
+      const { raised, count } = await res.json();
+      if (!(raised > 0) || raised < Number(bar.dataset.from)) return;
+      bar.querySelector('[data-appeal-raised]')!.textContent = '₦' + raised.toLocaleString('en-NG');
+      bar.querySelector('[data-appeal-count]')!.textContent =
+        `${count.toLocaleString('en-NG')} ${count === 1 ? 'donation' : 'donations'} so far`;
+      bar.querySelector<HTMLElement>('[data-appeal-fill]')!.style.width =
+        `${Math.min(100, (raised / Number(bar.dataset.goal)) * 100)}%`;
+      bar.hidden = false;
+    } catch {
+      // No total is better than a broken one.
+    }
+  }
+
+  bars.forEach((bar) => {
+    const dialog = bar.closest('dialog');
+    if (dialog) dialog.addEventListener('appeal:open', () => load(bar), { once: true });
+    else load(bar);
+  });
+</script>
+
+<style>
+  .ap[hidden] { display: none; }
+  .ap-text { font-size: 15px; color: var(--ink-mid); }
+  .ap-text strong { color: var(--ink); font-size: 18px; }
+  .ap-track {
+    height: 8px;
+    margin-block: 8px;
+    border-radius: 999px;
+    background: var(--line-strong);
+    overflow: hidden;
+  }
+  .ap-fill { height: 100%; min-width: 8px; border-radius: inherit; background: var(--gold); }
+  .ap-count { font-size: var(--t-small); color: var(--ink-mid); }
+</style>
