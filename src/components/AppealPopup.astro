@@ -4,7 +4,8 @@
  *
  * Wording, goal and dates live in src/data/appeal.json ("Donation appeal" in
  * the CMS). Opens a few seconds after arrival, between the start and end
- * dates. Once shown it stays away for 3 days; following the donate button hides
+ * dates. Once shown it stays away for 3 days, leaving a small corner button
+ * that opens it again; following the donate button hides
  * it for the rest of the appeal.
  */
 import appeal from '../data/appeal.json';
@@ -17,6 +18,7 @@ const quiet = ['/donate', '/privacy', '/terms', '/programmes/tri-ai-saturdays/ve
 ---
 
 {appeal.enabled && !quiet && (
+  <>
   <dialog
     class:list={["apl", (appeal.festive || appeal.video) && "apl-festive"]}
     aria-labelledby="appeal-title"
@@ -51,6 +53,11 @@ const quiet = ['/donate', '/privacy', '/terms', '/programmes/tri-ai-saturdays/ve
       </div>
     </div>
   </dialog>
+  <button type="button" class="apl-reopen" data-appeal-reopen hidden>
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14S1.5 10.2 1.5 5.7A3.4 3.4 0 0 1 8 4.2a3.4 3.4 0 0 1 6.5 1.5C14.5 10.2 8 14 8 14z" fill="currentColor" /></svg>
+    Support TRI AI
+  </button>
+  </>
 )}
 
 <script>
@@ -70,18 +77,30 @@ const quiet = ['/donate', '/privacy', '/terms', '/programmes/tri-ai-saturdays/ve
       try { return Date.now() < Number(localStorage.getItem(key)); } catch { return false; }
     };
 
+    const show = () => {
+      dialog.showModal();
+      dialog.dispatchEvent(new Event('appeal:open'));
+    };
+
+    const reopen = document.querySelector<HTMLButtonElement>('[data-appeal-reopen]');
+    const running = Date.now() >= start && Date.now() <= end;
+    if (reopen && running) {
+      reopen.hidden = !hidden();
+      reopen.addEventListener('click', show);
+      dialog.addEventListener('close', () => { reopen.hidden = false; });
+    }
+
     const open = () => {
-      if (Date.now() < start || Date.now() > end || hidden()) return;
+      if (!running || dialog.open || hidden()) return;
       // Don't interrupt someone filling in a form; try again shortly.
       if (document.activeElement?.matches('input, textarea, select')) {
         setTimeout(open, DELAY);
         return;
       }
-      dialog.showModal();
+      show();
       // Saved on opening, not closing: a close event can be lost if the visitor
       // leaves the page straight away.
       hideUntil(Date.now() + SNOOZE);
-      dialog.dispatchEvent(new Event('appeal:open'));
     };
     setTimeout(open, DELAY);
 
@@ -189,6 +208,30 @@ const quiet = ['/donate', '/privacy', '/terms', '/programmes/tri-ai-saturdays/ve
   .apl-close:hover { background: var(--line); color: var(--ink); }
   .apl-festive .apl-close { background: rgba(10, 17, 34, 0.55); color: #fff; }
   .apl-festive .apl-close:hover { background: #0A1122; }
+
+  .apl-reopen {
+    position: fixed;
+    z-index: 40;
+    right: 16px;
+    bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #141414;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .apl-reopen[hidden] { display: none; }
+  .apl-reopen:hover { background: var(--gold-deep); color: #fff; }
+  .apl-reopen svg { flex: none; width: 16px; height: 16px; }
 
   @media (max-width: 560px) {
     .apl { margin-bottom: 16px; }
