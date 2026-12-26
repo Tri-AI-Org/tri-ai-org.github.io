@@ -34,7 +34,7 @@ const quiet = ['/donate', '/privacy', '/terms', '/programmes/tri-ai-saturdays/ve
         <AppealGraphic />
         {appeal.video && (
           <button type="button" class="apl-play" data-appeal-play data-video={appeal.video}>
-            <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z" /></svg>
+            <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor" /></svg>
             {appeal.videoLabel}
           </button>
         )}
@@ -142,6 +142,7 @@ const quiet = ['/donate', '/privacy', '/terms', '/programmes/tri-ai-saturdays/ve
     white-space: nowrap;
     cursor: pointer;
   }
+  .apl-play svg { flex: none; width: 12px; height: 14px; }
   .apl-play:hover { background: var(--gold); }
   .apl-top :global(.apl-video) {
     display: block;
@@ -154,7 +155,7 @@ const quiet = ['/donate', '/privacy', '/terms', '/programmes/tri-ai-saturdays/ve
     gap: 14px;
     padding: 28px 32px 20px;
   }
-  .apl-h { font-size: 26px; letter-spacing: -0.02em; outline: none; }
+  .apl-h { font-size: 26px; letter-spacing: -0.02em; text-wrap: balance; outline: none; }
   .apl:not(.apl-festive) .apl-h { padding-right: 32px; }
   .apl p { font-size: 15.5px; line-height: 1.6; text-wrap: pretty; }
   .apl .apl-ask { color: var(--ink); font-weight: 600; }
@@ -192,7 +193,7 @@ const quiet = ['/donate', '/privacy', '/terms', '/programmes/tri-ai-saturdays/ve
   @media (max-width: 560px) {
     .apl { margin-bottom: 16px; }
     .apl-body { padding: 22px 20px 12px; gap: 12px; }
-    .apl-h { font-size: 23px; }
+    .apl-h { font-size: 21px; }
     .apl p { font-size: 15px; }
   }
 </style>
