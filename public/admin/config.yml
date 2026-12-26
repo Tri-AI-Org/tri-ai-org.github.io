@@ -523,3 +523,26 @@ collections:
       - { label: Draft, name: draft, widget: boolean, default: false }
       - *sections_field
       - { label: Write-up, name: body, widget: markdown, hint: 'What happened at the event.' }
+
+  # ─────────── Donation appeal (popup and progress bar) ───────────
+  - name: appeal
+    label: Donation appeal
+    editor: { preview: false }
+    files:
+      - name: appeal
+        label: Popup and progress bar
+        file: src/data/appeal.json
+        fields:
+          - { label: Show the appeal, name: enabled, widget: boolean, default: false, hint: 'Turns off the popup and the progress bar on the donate page. The popup also stops by itself after the end date.' }
+          - { label: Show the New Year graphic, name: festive, widget: boolean, default: false, hint: 'Fireworks over Lagos at the top of the popup.' }
+          - { label: Video, name: video, widget: file, required: false, hint: 'Optional MP4, played only when a visitor taps the button on the graphic. Keep it under about 15 MB so it works on mobile data.' }
+          - { label: Video button text, name: videoLabel, widget: string, required: false, default: 'Watch our recap' }
+          - { label: Heading, name: heading, widget: string }
+          - { label: Message, name: message, widget: text, hint: 'Keep it to one or two short sentences.' }
+          - { label: The ask, name: ask, widget: text, hint: 'How much, by when. Shown in bold. If you change the goal or end date below, update it here too.' }
+          - { label: Button text, name: buttonLabel, widget: string, default: Donate }
+          - { label: Suggested amount (Naira), name: suggestedAmount, widget: number, value_type: int, min: 100, max: 2000000, hint: 'Filled in on the donate page. Donors can change it.' }
+          - { label: Goal (Naira), name: goal, widget: number, value_type: int, min: 1 }
+          - { label: Start date, name: startDate, widget: string, pattern: ['^\d{4}-\d{2}-\d{2}$', 'Must look like 2026-12-25'], hint: 'e.g. 2026-12-25. Donations from this day count towards the total.' }
+          - { label: End date, name: endDate, widget: string, pattern: ['^\d{4}-\d{2}-\d{2}$', 'Must look like 2027-01-06'], hint: 'e.g. 2027-01-06. Last day of the appeal.' }
+          - { label: Show the total from (Naira), name: showTotalFrom, widget: number, value_type: int, min: 0, hint: 'The progress bar stays hidden until this much has been raised.' }
